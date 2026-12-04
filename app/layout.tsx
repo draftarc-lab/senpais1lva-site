@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "SenpaiS1lva",
   title: { default: "SenpaiS1lva | Anime, culture & conversation", template: "%s | SenpaiS1lva" },
-  description: "The official creator headquarters for anime, donghua, recommendations, reactions, culture, psychology, philosophy, and meaningful conversation.",
+  description: "The official creator headquarters for anime, donghua, recommendations, livestreams, culture, psychology, philosophy, and meaningful conversation.",
   alternates: {
     canonical: "/",
   },

@@ -1,7 +1,7 @@
 export type CreatorStatusKind =
   | "Current obsession"
   | "Hot take of the week"
-  | "What I am watching"
+  | "What to watch first"
   | "Recommendation of the week"
   | "Question I am thinking about";
 
@@ -15,23 +15,22 @@ export type CreatorStatusItem = {
 
 export const creatorProfile = {
   name: "SenpaiS1lva",
-  location: "Orlando, Florida",
   roles: ["Creator", "Host", "Anime and donghua commentator"],
   focus: ["Culture", "Psychology", "Philosophy", "Recommendations", "Conversation"],
 };
 
 export const currentCreatorSignal = {
   label: "Current lane",
-  value: "Romance, cyberpunk, manhwa power plays, fantasy adventure, and comfort-watch worldbuilding.",
+  value: "Character psychology, anime debates, donghua picks, and livestream highlights.",
 };
 
 export const creatorStatusItems: CreatorStatusItem[] = [
   {
-    label: "What I am watching",
+    label: "What to watch first",
     value:
-      "Heroine? Saint?, The Exiled Heavy Knight, THE GHOST IN THE SHELL, Tomb Raider King, and The Cat and the Dragon are on the board.",
-    href: "/#summer-coverage",
-    cta: "See the watch board",
+      "A Cowboy Bebop joke, an anime debate, and my number-one donghua.",
+    href: "/#featured",
+    cta: "Start here",
     featured: true,
   },
   {

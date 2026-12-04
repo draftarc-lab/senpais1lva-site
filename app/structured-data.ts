@@ -1,4 +1,3 @@
-import { audienceSnapshot } from "./audience";
 import { siteUrl, socialProfileUrls } from "./seo";
 
 const profileImageUrl = `${siteUrl}/senpais1lva-profile.webp`;
@@ -27,12 +26,8 @@ export const personJsonLd = {
   alternateName: "SenpaiS1lva",
   image: profileImageUrl,
   jobTitle: "Anime and donghua creator",
-  homeLocation: {
-    "@type": "Place",
-    name: "Orlando, Florida",
-  },
   url: siteUrl,
-  description: `SenpaiS1lva is a creator focused on anime, donghua, culture, psychology, philosophy, recommendations, and meaningful conversation. Verified audience: ${audienceSnapshot.total.value} followers.`,
+  description: "SenpaiS1lva covers anime and donghua through commentary, recommendations, and livestreams.",
   sameAs: officialSocialProfiles,
 };
 
