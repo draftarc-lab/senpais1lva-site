@@ -371,3 +371,42 @@ test("global error page exposes recovery controls", async () => {
   assert.match(source, /Back home/);
   assert.match(source, /aria-labelledby="error-heading"/);
 });
+
+test("watch series links published clips in order and the calendar stays Eastern", async () => {
+  const page = await renderPath("/watch/who-is-paying-for-all-this");
+  const body = await page.text();
+  assert.equal(page.status, 200);
+  assert.match(body, /DgcsfC-x6VU[\s\S]*#campfire-cooking[\s\S]*DghxDgZRvNL/);
+  assert.match(body, /href="\/senpais1lva-tuesday-live\.ics"/);
+  assert.doesNotMatch(body, /Heavyarms/);
+  const calendar = await readFile(new URL("../public/senpais1lva-tuesday-live.ics", import.meta.url), "utf8");
+  assert.match(calendar, /DTSTART;TZID=America\/New_York:20261208T210000\r\nRRULE:FREQ=WEEKLY;BYDAY=TU/);
+  assert.match(calendar, /BEGIN:DAYLIGHT/);
+  assert.match(calendar, /BEGIN:STANDARD/);
+});
+
+test("three recommendations render before the filter interface", async () => {
+  const page = await renderPath("/recommendations");
+  const body = await page.text();
+  assert.equal(page.status, 200);
+  const firstPicks = body.slice(body.indexOf("id=\"quick-picks\""), body.indexOf("Loading recommendations"));
+  assert.match(firstPicks, /Lord of Mysteries/);
+  assert.match(firstPicks, /NANA/);
+  assert.match(firstPicks, /Gundam Wing/);
+});
+
+test("click endpoint accepts named events and rejects arbitrary data", async () => {
+  const { default: worker } = await import("../dist/server/index.js");
+  const POST = (request) => worker.fetch(request, {
+    ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
+  }, { waitUntil() {}, passThroughOnException() {} });
+  const make = (body, origin = "https://www.senpais1lva.com") =>
+    new Request("https://www.senpais1lva.com/api/click", {
+      method: "POST", body, headers: { origin, "content-type": "application/x-www-form-urlencoded" },
+    });
+  assert.equal((await POST(make("event=instagram_follow"))).status, 204);
+  assert.equal((await POST(make("event=youtube_subscribe", "https://other.example"))).status, 403);
+  assert.equal((await POST(make("event=" + "x".repeat(130)))).status, 413);
+  assert.equal((await POST(make("event=live_youtube&email=extra"))).status, 400);
+  assert.equal((await POST(make("event=unknown"))).status, 400);
+});

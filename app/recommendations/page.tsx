@@ -16,6 +16,14 @@ export const metadata: Metadata = pageMetadata({
 export default function RecommendationsPage() {
   return <main id="main-content" className="inner-page recommendations-page"><SiteHeader /><PageHero eyebrow="Silva’s Picks" title={<>Find your next <em>obsession.</em></>} intro="No giant ranking pretending taste is objective. Just thoughtful anime and donghua picks, what they do well, and who should watch them." />
     <section className="container recommendation-intro"><p>Start with the feeling you want, not the score somebody gave it.</p><div><span>Intent-first shelves</span><span>Anime + donghua</span><span>Updated manually</span></div></section>
+    <section className="container page-section" aria-labelledby="quick-picks">
+      <div className="page-section-heading"><div><p className="eyebrow">Three places to start</p><h2 id="quick-picks">What are you in the mood for?</h2></div><p>Pick one now or use the filters below to keep looking.</p></div>
+      <div className="editorial-shelf">
+        <article className="editorial-shelf-card"><p className="eyebrow">Try donghua</p><h3>Lord of Mysteries</h3><p>For a mystery that makes you pause to piece the world together.</p><Link className="editorial-link" href="/watch#donghua-pick">See why I picked it</Link></article>
+        <article className="editorial-shelf-card"><p className="eyebrow">Adult romance</p><h3>NANA</h3><p>For relationships that feel messy in a way a school crush never could.</p><a className="editorial-link" href="https://www.instagram.com/reel/DgfRIoogGgc/" target="_blank" rel="noopener noreferrer">Watch my take</a></article>
+        <article className="editorial-shelf-card"><p className="eyebrow">Comfort rewatch</p><h3>Gundam Wing</h3><p>My annual rewatch. I still find something new to argue about with the pilots.</p><a className="editorial-link" href="https://www.instagram.com/reel/DgYiLbBgUi6/" target="_blank" rel="noopener noreferrer">Watch my Trowa breakdown</a></article>
+      </div>
+    </section>
     <Suspense fallback={<section className="container recommendation-results"><div className="empty-state">Loading recommendations.</div></section>}>
       <RecommendationExplorer />
     </Suspense>

@@ -106,3 +106,14 @@ The timeout defaults can be overridden for a controlled canary with `SITES_INSTA
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## SenpaiS1lva site click signals
+
+On Vercel, open the site's **Logs** and filter for `senpai_site_click`. The
+application logs an allowlisted event label for each eligible click on the
+homepage clip, Instagram follow, YouTube subscribe, livestream destinations,
+calendar download and the two anime money series clips. The links still work
+when tracking is unavailable. The handler adds no visitor IDs, cookies or
+destination URLs to application logs. It is not a conversion dashboard; these
+are outbound clicks, not subscriptions or attendance. Log retention depends
+on the existing hosting plan.

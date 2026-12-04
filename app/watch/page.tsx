@@ -21,6 +21,13 @@ export default function WatchPage() {
     <section className="container page-section"><div className="page-section-heading"><div><p className="eyebrow">Watch first</p><h2>Start with these.</h2></div><p>An anime debate, a livestream laugh, and a donghua worth getting into.</p></div>
       <FeaturedVideoGrid videos={featuredVideos.filter((video) => video.featured)} />
     </section>
+    <section className="container page-section">
+      <div className="editorial-shelf-card">
+        <p className="eyebrow">Latest live highlights</p><h2>Who Is Paying for All This?</h2>
+        <p>From Cowboy Bebop’s missing beef to Mukoda’s grocery bill, somebody in anime has to cover the tab.</p>
+        <Link className="primary-button" href="/watch/who-is-paying-for-all-this">Watch the series</Link>
+      </div>
+    </section>
     <section id="donghua-pick" className="container page-section donghua-pick">
       <div className="page-section-heading"><div><p className="eyebrow">Silva’s donghua pick</p><h2>Lord of Mysteries</h2></div><p>My number-one donghua. Come for the occult mystery, stay for a world that makes you want to figure out how everything works.</p></div>
       <a className="primary-button" href="https://www.crunchyroll.com/series/GEXH3W2EZ/lord-of-mysteries" target="_blank" rel="noopener noreferrer">Watch on Crunchyroll</a>

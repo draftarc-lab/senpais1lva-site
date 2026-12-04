@@ -5,6 +5,7 @@ import { siteUrl } from "./seo";
 const staticRoutes = [
   "",
   "/watch",
+  "/watch/who-is-paying-for-all-this",
   "/recommendations",
   "/senpai-notes",
   "/about",
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-07-21");
   const staticEntries = staticRoutes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: now,
+    lastModified: ["/", "/watch", "/watch/who-is-paying-for-all-this", "/recommendations"].includes(route || "/") ? new Date("2026-12-04") : now,
     changeFrequency: route === "" ? "weekly" as const : "monthly" as const,
     priority: route === "" ? 1 : 0.7,
   }));

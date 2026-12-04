@@ -5,6 +5,8 @@ import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 import { FiArrowRight, FiArrowUpRight, FiBookOpen, FiBriefcase, FiDownload, FiMail, FiPlay, FiSearch } from "react-icons/fi";
 import { mediaKitUrl } from "./audience";
 import CoverageGrid from "./components/CoverageGrid";
+import LiveDetails from "./components/LiveDetails";
+import TrackedLink from "./components/TrackedLink";
 import FeaturedVideoGrid from "./components/FeaturedVideoGrid";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -74,13 +76,13 @@ export default function Home() {
           <h1>Anime has<br /><em>more to say.</em></h1>
           <p className="hero-intro">Anime and donghua takes on what works, what doesn’t, and why we’re still arguing after the credits.</p>
           <div className="hero-actions">
-            <a className="primary-button" href={leadVideo.url} target="_blank" rel="noopener noreferrer"><FiPlay aria-hidden="true" /> Start here: Cowboy Bebop</a>
+            <TrackedLink event="homepage_featured_clip" className="primary-button" href={leadVideo.url} target="_blank" rel="noopener noreferrer"><FiPlay aria-hidden="true" /> Start here: Cowboy Bebop</TrackedLink>
           </div>
           <div className="hero-follow-links" aria-label="Follow SenpaiS1lva">
-            <a className="text-link hero-secondary-link" href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
-            <a className="text-link hero-secondary-link" href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+            <TrackedLink event="instagram_follow" className="text-link hero-secondary-link" href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</TrackedLink>
+            <TrackedLink event="youtube_subscribe" className="text-link hero-secondary-link" href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</TrackedLink>
           </div>
-          <p className="hero-live"><strong>Live Tuesdays at 9 PM ET</strong><span><a href={socialProfileUrls.youtube + "/streams"}>YouTube</a> &amp; <a href={socialProfileUrls.instagram}>Instagram</a></span></p>
+          <LiveDetails />
           <p className="creator-lane-signal" aria-label={`${currentCreatorSignal.label}: ${currentCreatorSignal.value}`}>
             <span>{currentCreatorSignal.label}</span>
             {currentCreatorSignal.value}
