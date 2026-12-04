@@ -3,28 +3,28 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 import { FiArrowRight, FiArrowUpRight, FiBookOpen, FiBriefcase, FiDownload, FiMail, FiPlay, FiSearch } from "react-icons/fi";
-import { audienceSnapshot, mediaKitUrl } from "./audience";
+import { mediaKitUrl } from "./audience";
 import CoverageGrid from "./components/CoverageGrid";
 import FeaturedVideoGrid from "./components/FeaturedVideoGrid";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
-import { coverageIntro, currentlyCoveringLine, selectedWorkVideos, summerCoverage } from "./coverage";
+import { coverageIntro, leadVideo, selectedWorkVideos, summerCoverage } from "./coverage";
 import { creatorProfile, currentCreatorSignal, featuredCreatorStatusItems } from "./creator";
 import { pageMetadata, socialProfileUrls } from "./seo";
 import { featuredNotes } from "./senpai-notes/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Anime has more to say",
-  description: "SenpaiS1lva is a premium creator hub for anime, donghua, recommendations, reactions, culture, psychology, philosophy, and meaningful conversation.",
+  description: "Anime and donghua takes, recommendations, and Tuesday livestreams from SenpaiS1lva.",
   path: "/",
 });
 
 const partnershipEmail = "animejay89@gmail.com";
 
 const socialLinks = [
-  { name: "YouTube", handle: "@SenpaiS1lva", description: "Longer reactions, recommendations, and conversations that need room to breathe.", href: socialProfileUrls.youtube, icon: FaYoutube, priority: true },
-  { name: "TikTok", handle: "@senpais1lva", description: "Sharp anime takes, quick reactions, and the moments we need to talk about right now.", href: socialProfileUrls.tiktok, icon: FaTiktok, priority: true },
-  { name: "Instagram", handle: "@senpais1lva", description: "Carousels, artwork, and conversations built to keep going in the comments.", href: socialProfileUrls.instagram, icon: FaInstagram, priority: false },
+  { name: "YouTube", handle: "@SenpaiS1lva", description: "Longer breakdowns, recommendations, and conversations that need room to breathe.", href: socialProfileUrls.youtube, icon: FaYoutube, priority: true },
+  { name: "TikTok", handle: "@senpais1lva", description: "Quick takes, recommendations, and the anime moments we need to talk about.", href: socialProfileUrls.tiktok, icon: FaTiktok, priority: true },
+  { name: "Instagram", handle: "@senpais1lva", description: "Reels, livestream highlights, and conversations that keep going in the comments.", href: socialProfileUrls.instagram, icon: FaInstagram, priority: false },
   { name: "Facebook", handle: "SenpaiS1lva", description: "Clips, community discussion, and a little organized anime chaos.", href: socialProfileUrls.facebook, icon: FaFacebookF, priority: false },
 ];
 
@@ -36,7 +36,7 @@ const commandLinks = [
   { label: "Watch", meta: "Video hub", href: "/watch" },
   { label: "Notes", meta: "Deep talk", href: "/senpai-notes" },
   { label: "Recs", meta: "Taste map", href: "/recommendations" },
-  { label: "Summer Coverage", meta: "Now airing", href: "#summer-coverage" },
+  { label: "Start Here", meta: "Featured picks", href: "#featured" },
 ];
 
 const fanPaths = [
@@ -46,7 +46,7 @@ const fanPaths = [
 ];
 
 const trustProof = [
-  { label: "Content lanes", value: "Reactions, recommendations, culture, psychology & philosophy" },
+  { label: "Content lanes", value: "Analysis, recommendations, culture, psychology & philosophy" },
   { label: "Platform presence", value: "YouTube, TikTok, Instagram & Facebook" },
   { label: "Audience fit", value: "Curious anime and donghua fans who want more than surface-level takes" },
   { label: "Partnership style", value: "Creator-led integrations, campaigns, events & collaborations" },
@@ -72,17 +72,15 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> Anime, culture & conversation</p>
           <h1>Anime has<br /><em>more to say.</em></h1>
-          <p className="hero-intro">Welcome to the world of <strong>SenpaiS1lva</strong>, where anime, donghua, and the ideas hiding underneath them get the conversation they deserve.</p>
+          <p className="hero-intro">Anime and donghua takes on what works, what doesn’t, and why we’re still arguing after the credits.</p>
           <div className="hero-actions">
-            <a className="primary-button" href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer" aria-label="Watch SenpaiS1lva on YouTube">Watch on YouTube <FiPlay aria-hidden="true" /></a>
-            <a className="text-link hero-secondary-link" href="#about" aria-label="Jump to the Meet Silva section">Meet Silva <span aria-hidden="true">↓</span></a>
+            <a className="primary-button" href={leadVideo.url} target="_blank" rel="noopener noreferrer"><FiPlay aria-hidden="true" /> Start here: Cowboy Bebop</a>
           </div>
-          <Link className="current-covering-strip" href="/watch#summer-coverage" aria-label="Explore Summer 2026 anime and donghua coverage on the Watch page">
-            <span className="coverage-invite">Start with what I’m covering now.</span>
-            <span className="coverage-topic">Summer 2026 anime &amp; donghua</span>
-            <strong>{currentlyCoveringLine}</strong>
-            <span className="coverage-strip-cta">Explore summer coverage <FiArrowRight aria-hidden="true" /></span>
-          </Link>
+          <div className="hero-follow-links" aria-label="Follow SenpaiS1lva">
+            <a className="text-link hero-secondary-link" href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+            <a className="text-link hero-secondary-link" href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+          </div>
+          <p className="hero-live"><strong>Live Tuesdays at 9 PM ET</strong><span><a href={socialProfileUrls.youtube + "/streams"}>YouTube</a> &amp; <a href={socialProfileUrls.instagram}>Instagram</a></span></p>
           <p className="creator-lane-signal" aria-label={`${currentCreatorSignal.label}: ${currentCreatorSignal.value}`}>
             <span>{currentCreatorSignal.label}</span>
             {currentCreatorSignal.value}
@@ -91,10 +89,10 @@ export default function Home() {
         <div className="identity-stage">
           <div className="logo-halo" aria-hidden="true" />
           <Image className="hero-logo" src="/senpais1lva-brand-art.jpeg" alt="Paid SenpaiS1lva anime creator artwork" width={1670} height={1443} priority unoptimized />
-          <div className="identity-caption"><span>ANIME CREATOR</span><span>ORLANDO, FL</span></div>
+          <div className="identity-caption"><span>ANIME CREATOR</span><span>ANIME &amp; DONGHUA</span></div>
         </div>
         <nav className="command-strip" aria-label="Creator command center">
-          <span className="command-status"><i aria-hidden="true" /> On air</span>
+          <span className="command-status"><i aria-hidden="true" /> Explore</span>
           <div className="command-track">
             {commandLinks.map((item, index) => <Link href={item.href} key={item.label}><small>0{index + 1} · {item.meta}</small><strong>{item.label}</strong><FiArrowUpRight aria-hidden="true" /></Link>)}
           </div>
@@ -108,15 +106,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="summer-coverage" className="donghua-section container reveal-section" aria-labelledby="summer-coverage-heading">
+      <section id="featured" className="featured-section container reveal-section">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">Anime recommendations</p>
-            <h2 id="summer-coverage-heading">What’s Got My Attention</h2>
-          </div>
-          <p className="section-note">{coverageIntro}</p>
+          <div><p className="eyebrow">Start here</p><h2>Three ways into SenpaiS1lva.</h2></div>
+          <p className="section-note">A livestream laugh, an anime debate, and one donghua I won’t stop recommending.</p>
         </div>
-        <CoverageGrid entries={summerCoverage} />
+        <FeaturedVideoGrid videos={selectedWorkVideos} limit={3} variant="home" />
       </section>
 
       <section className="fan-section container reveal-section" aria-labelledby="fan-heading">
@@ -131,14 +126,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="featured" className="featured-section container reveal-section">
-        <div className="section-heading">
-          <div><p className="eyebrow">Selected work</p><h2>What brands and followers should watch.</h2></div>
-          <p className="section-note">Real creator output, curated lightly so visitors can understand the voice before they dive into the full feed.</p>
-        </div>
-        <FeaturedVideoGrid videos={selectedWorkVideos} limit={3} variant="home" />
-      </section>
-
       <section id="about" className="start-section container reveal-section">
         <div className="start-visual">
           <Image className="about-photo" src="/senpais1lva-profile.webp" alt="SenpaiS1lva anime creator artwork" fill sizes="(max-width: 800px) 100vw, 50vw" unoptimized />
@@ -147,7 +134,7 @@ export default function Home() {
         <div className="start-copy">
           <p className="eyebrow">Creator · Host · Your anime senpai</p>
           <h2>Thoughtful anime talk without losing the fun.</h2>
-          <p>{creatorProfile.name} is a creator, host, and anime and donghua commentator based in {creatorProfile.location}. The channel moves between culture, psychology, philosophy, recommendations, and the conversations that make fandom feel alive.</p>
+          <p>{creatorProfile.name} is a creator, host, and anime and donghua commentator. The channel moves between culture, psychology, philosophy, recommendations, and the conversations that make fandom feel alive.</p>
           <div className="creator-role-list" aria-label="SenpaiS1lva creator focus areas">
             {creatorProfile.roles.map((role) => <span key={role}>{role}</span>)}
             {creatorProfile.focus.slice(0, 3).map((focus) => <span key={focus}>{focus}</span>)}
@@ -160,24 +147,6 @@ export default function Home() {
                 {item.cta && <small>{item.cta} <FiArrowUpRight aria-hidden="true" /></small>}
               </Link>
             ))}
-          </div>
-          <div className="creator-proof" aria-label="Verified SenpaiS1lva audience numbers">
-            <div className="creator-proof-intro">
-              <span>{audienceSnapshot.total.label}</span>
-              <strong>{audienceSnapshot.total.value}</strong>
-              <small>verified followers</small>
-            </div>
-            <div className="creator-proof-platforms" aria-label="Verified platform follower breakdown">
-              {audienceSnapshot.platforms.map((metric) => (
-                <span key={metric.label} aria-label={metric.ariaLabel}>
-                  <strong>{metric.value}</strong>
-                  {metric.label}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="audience-meta creator-proof-meta">
-            <span>{audienceSnapshot.verifiedLabel}</span>
           </div>
           <div className="start-links">
             <Link className="editorial-link" href="/about">Read the full About <FiArrowUpRight aria-hidden="true" /></Link>
@@ -213,6 +182,17 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="summer-coverage" className="donghua-section container reveal-section" aria-labelledby="summer-coverage-heading">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">From the archive</p>
+            <h2 id="summer-coverage-heading">Summer 2026 Coverage</h2>
+          </div>
+          <p className="section-note">{coverageIntro}</p>
+        </div>
+        <CoverageGrid entries={summerCoverage} />
       </section>
 
       <section id="socials" className="social-section container reveal-section">

@@ -38,3 +38,10 @@
     margin-top: 34px;
   }
 }
+
+.hero-follow-links { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; }
+.hero-follow-links a { font-size: .875rem; }
+.hero-live { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 16px 0 0; font-size: .95rem; }
+.hero-live a { text-decoration: underline; text-underline-offset: .2em; }
+.hero-live a:focus-visible, .hero-follow-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.donghua-pick { scroll-margin-top: 96px; }

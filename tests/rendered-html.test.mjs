@@ -30,13 +30,12 @@ test("renders phase 3 creator authority on the homepage", async () => {
   const html = await response.text();
 
   assert.equal(response.status, 200);
-  assert.match(html, /Combined audience/);
-  assert.match(html, /16\.5K/);
-  assert.match(html, /What I am watching/);
+  assert.doesNotMatch(html, /16\.5K/);
+  assert.match(html, /What to watch first/);
   assert.match(html, /Thoughtful anime talk without losing the fun/);
   assert.match(html, /Read the full About/);
   assert.match(html, /View media kit/);
-  assert.match(html, /Reaction clips that open the conversation/);
+  assert.match(html, /Start here: Cowboy Bebop/);
   assert.doesNotMatch(html, /creator-trust-strip/);
   assert.doesNotMatch(html, /audience-section/);
 });
@@ -52,13 +51,13 @@ test("renders route-specific metadata and structured data", async () => {
   assert.equal(homeResponse.status, 200);
   assert.match(homeResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
   assert.match(homeHtml, /<title>Anime has more to say \| SenpaiS1lva<\/title>/);
-  assert.match(homeHtml, /<meta name="description" content="SenpaiS1lva is a premium creator hub for anime, donghua, recommendations, reactions, culture, psychology, philosophy, and meaningful conversation\."\/>/);
+  assert.match(homeHtml, /<meta name="description" content="Anime and donghua takes, recommendations, and Tuesday livestreams from SenpaiS1lva\."\/>/);
   assert.match(homeHtml, /<link rel="canonical" href="https:\/\/senpais1lva\.com\/"/);
   assert.match(homeHtml, /"@type":"WebSite"/);
   assert.match(homeHtml, /"@type":"Person"/);
   assert.doesNotMatch(homeHtml, /"@type":"Organization"/);
   assert.match(homeHtml, /<meta property="og:title" content="Anime has more to say \| SenpaiS1lva"\/>/);
-  assert.match(homeHtml, /<meta property="og:description" content="SenpaiS1lva is a premium creator hub for anime, donghua, recommendations, reactions, culture, psychology, philosophy, and meaningful conversation\."\/>/);
+  assert.match(homeHtml, /<meta property="og:description" content="Anime and donghua takes, recommendations, and Tuesday livestreams from SenpaiS1lva\."\/>/);
   assert.match(homeHtml, /<meta property="og:url" content="https:\/\/senpais1lva\.com\/"\/>/);
   assert.match(homeHtml, /<meta property="og:image" content="https:\/\/senpais1lva\.com\/senpais1lva-social-card\.jpg"\/>/);
   assert.match(homeHtml, /<meta property="og:image:width" content="1200"\/>/);
@@ -111,7 +110,8 @@ test("renders verified work with me proof without visible raw email text", async
 
   assert.equal(response.status, 200);
   assert.match(html, /A niche audience with real creator trust/);
-  assert.match(html, /16\.5K/);
+  assert.match(html, /View media kit/);
+  assert.doesNotMatch(html, /16\.5K/);
   assert.match(html, /Partnership inquiry/);
   assert.doesNotMatch(html, />animejay89@gmail\.com</);
 });
@@ -260,7 +260,7 @@ test("homepage hero copy and secondary cta stay warm and accessible", async () =
   assert.match(css, /\.hero-secondary-link \{[\s\S]*min-height: 46px;[\s\S]*border: 1px solid rgba\(238,233,226,\.22\)/);
 });
 
-test("summer coverage strip is a clear current-content entry point", async () => {
+test("start-here links lead to an actual reel and the archive remains available", async () => {
   const response = await renderPath("/");
   const html = await response.text();
   const css = await readFile(new URL("../app/donghua.css", import.meta.url), "utf8");
@@ -269,10 +269,11 @@ test("summer coverage strip is a clear current-content entry point", async () =>
 
   assert.equal(response.status, 200);
   assert.equal(watchResponse.status, 200);
+  assert.match(html, /href="https:\/\/www\.instagram\.com\/reel\/DgcsfC-x6VU\/"/);
+  assert.match(html, /Follow on Instagram/);
+  assert.match(html, /Subscribe on YouTube/);
+  assert.match(html, /Live Tuesdays at 9 PM ET/);
   assert.match(html, /href="\/watch#summer-coverage"/);
-  assert.match(html, /Start with what I’m covering now\./);
-  assert.match(html, /Tomb Raider King/);
-  assert.match(html, /Explore summer coverage/);
   assert.match(watchHtml, /id="summer-coverage"/);
   assert.match(css, /\.current-covering-strip \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) auto;[\s\S]*border: 1px solid rgba\(238,233,226,\.24\)/);
   assert.match(css, /\.coverage-strip-cta \{[\s\S]*min-height: 32px;[\s\S]*border: 1px solid rgba\(238,233,226,\.2\)/);
@@ -287,7 +288,7 @@ test("homepage current lane signal is centralized, editorial, and not live", asy
   assert.equal(response.status, 200);
   assert.match(creatorSource, /export const currentCreatorSignal/);
   assert.match(html, /Current lane/);
-  assert.match(html, /Romance, cyberpunk, manhwa power plays, fantasy adventure, and comfort-watch worldbuilding\./);
+  assert.match(html, /Character psychology, anime debates, donghua picks, and livestream highlights\./);
   assert.doesNotMatch(html, /updated today/i);
   assert.match(css, /\.creator-lane-signal \{[\s\S]*width: min\(100%, 620px\);[\s\S]*font-size: 13px;[\s\S]*line-height: 1\.55/);
 });
@@ -309,21 +310,21 @@ test("homepage fan pathways use conversational intent copy and clear destination
   assert.match(globalCss, /\.fan-card:hover, \.fan-card:focus-visible \{[\s\S]*border-color: rgba\(237,0,102,\.62\)/);
 });
 
-test("homepage hierarchy keeps recommendations early and consolidates creator proof", async () => {
+test("homepage hierarchy puts featured work ahead of the archive", async () => {
   const response = await renderPath("/");
   const html = await response.text();
   const pageSource = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../app/donghua.css", import.meta.url), "utf8");
 
   assert.equal(response.status, 200);
-  assert.ok(html.indexOf("id=\"summer-coverage\"") < html.indexOf("class=\"fan-section"));
-  assert.ok(html.indexOf("class=\"fan-section") < html.indexOf("id=\"featured\""));
+  assert.ok(html.indexOf("id=\"featured\"") < html.indexOf("class=\"fan-section"));
+  assert.ok(html.indexOf("id=\"featured\"") < html.indexOf("id=\"summer-coverage\""));
   assert.ok(html.indexOf("id=\"featured\"") < html.indexOf("id=\"about\""));
   assert.ok(html.indexOf("id=\"about\"") < html.indexOf("notes-teaser"));
   assert.ok(html.indexOf("notes-teaser") < html.indexOf("id=\"partnerships\""));
   assert.ok(html.indexOf("id=\"partnerships\"") < html.indexOf("id=\"socials\""));
   assert.match(html, /href="\/about"[\s\S]*Read the full About/);
-  assert.match(html, /Combined audience[\s\S]*16\.5K[\s\S]*Facebook[\s\S]*Instagram[\s\S]*TikTok[\s\S]*YouTube/);
+  assert.doesNotMatch(html, /Orlando|16\.5K|\breactions?\b/i);
   assert.doesNotMatch(pageSource, /creator-trust-strip/);
   assert.doesNotMatch(pageSource, /className="audience-section/);
   assert.match(pageSource, /alt="SenpaiS1lva anime creator artwork"/);
@@ -331,7 +332,7 @@ test("homepage hierarchy keeps recommendations early and consolidates creator pr
   assert.match(css, /@media \(max-width: 800px\)[\s\S]*\.creator-proof \{ grid-template-columns: 1fr; \}/);
 });
 
-test("homepage anime attention board uses the current five recommendations", async () => {
+test("the summer archive keeps older picks and fixes generic streaming links", async () => {
   const homeResponse = await renderPath("/");
   const homeHtml = await homeResponse.text();
   const watchResponse = await renderPath("/watch");
@@ -339,8 +340,8 @@ test("homepage anime attention board uses the current five recommendations", asy
 
   assert.equal(homeResponse.status, 200);
   assert.equal(watchResponse.status, 200);
-  assert.match(homeHtml, /What’s Got My Attention/);
-  assert.match(homeHtml, /Five shows I’m having the most fun with right now/);
+  assert.match(homeHtml, /Summer 2026 Coverage/);
+  assert.match(homeHtml, /Five anime picks from the Summer 2026 watch board/);
   assert.match(homeHtml, /Heroine\? Saint\? No, I(?:’|&#x27;|&apos;)m an All-Works Maid \(And Proud of It\)!/);
   assert.match(homeHtml, /The Exiled Heavy Knight Knows How to Game the System/);
   assert.match(homeHtml, /THE GHOST IN THE SHELL/);
@@ -349,16 +350,18 @@ test("homepage anime attention board uses the current five recommendations", asy
   assert.match(homeHtml, /Senpai Pick/);
   assert.match(homeHtml, /The Solo Leveling comparisons are obvious, but I might actually like Jooheon more/);
   assert.match(homeHtml, /Watch on Crunchyroll/);
-  assert.match(watchHtml, /Watch on Prime Video/);
+  assert.doesNotMatch(watchHtml, /href="https:\/\/www\.primevideo\.com\/"/);
+  assert.doesNotMatch(watchHtml, /href="https:\/\/www\.crunchyroll\.com\/"/);
   assert.doesNotMatch(homeHtml, /The Chosen One/);
   assert.doesNotMatch(homeHtml, /Secrets of the Rivers/);
   assert.doesNotMatch(homeHtml, /Crowned in a Hundred Days/);
   assert.doesNotMatch(homeHtml, /Season focus|Coverage modes|Discovery lane|Best next step/);
   assert.ok(homeHtml.indexOf("Tomb Raider King") < homeHtml.indexOf("Heroine? Saint?"));
-  assert.match(homeHtml, /Start here first for longer breakdowns, fresh reactions, and current coverage/);
+  assert.match(homeHtml, /Cheat-Granting Mage vs\. Overgeared/);
+  assert.match(homeHtml, /Lord of Mysteries/);
   assert.match(homeHtml, /School works because it gives anime hierarchy, pressure, belonging/);
   assert.match(homeHtml, /Open mood-first anime and donghua picks when you want a real recommendation/);
-  assert.match(watchHtml, /The cleanest place to catch longer breakdowns, fresh reactions, and current video coverage/);
+  assert.match(watchHtml, /id="donghua-pick"/);
 });
 
 test("global error page exposes recovery controls", async () => {

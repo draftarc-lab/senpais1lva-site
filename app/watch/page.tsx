@@ -12,18 +12,22 @@ import { pageMetadata, socialProfileUrls } from "../seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Watch",
-  description: "Watch selected anime and donghua reactions, recommendations, deep dives, and current coverage from SenpaiS1lva.",
+  description: "Watch selected anime and donghua commentary, recommendations, deep dives, and livestream clips from SenpaiS1lva.",
   path: "/watch",
 });
 
 export default function WatchPage() {
-  return <main id="main-content" className="inner-page watch-page"><SiteHeader /><PageHero eyebrow="Senpai Sayz" title={<>Watch the <em>conversation.</em></>} intro="Reactions, recommendations, deep dives, and the anime moments that deserve more than a passing take." />
-    <section className="container page-section"><div className="page-section-heading"><div><p className="eyebrow">Watch first</p><h2>Find the right doorway into the feed.</h2></div><p>Latest uploads, anime analysis, donghua coverage, recommendations, and reactions without loading a wall of heavy embeds.</p></div>
+  return <main id="main-content" className="inner-page watch-page"><SiteHeader /><PageHero eyebrow="Senpai Sayz" title={<>Watch the <em>conversation.</em></>} intro="Analysis, recommendations, livestream highlights, and the anime moments that deserve more than a passing take." />
+    <section className="container page-section"><div className="page-section-heading"><div><p className="eyebrow">Watch first</p><h2>Start with these.</h2></div><p>An anime debate, a livestream laugh, and a donghua worth getting into.</p></div>
       <FeaturedVideoGrid videos={featuredVideos.filter((video) => video.featured)} />
+    </section>
+    <section id="donghua-pick" className="container page-section donghua-pick">
+      <div className="page-section-heading"><div><p className="eyebrow">Silva’s donghua pick</p><h2>Lord of Mysteries</h2></div><p>My number-one donghua. Come for the occult mystery, stay for a world that makes you want to figure out how everything works.</p></div>
+      <a className="primary-button" href="https://www.crunchyroll.com/series/GEXH3W2EZ/lord-of-mysteries" target="_blank" rel="noopener noreferrer">Watch on Crunchyroll</a>
     </section>
     <section id="summer-coverage" className="container watch-donghua-section"><div className="page-section-heading"><div><p className="eyebrow">Anime recommendations</p><h2>{coverageSeason}</h2></div><p>{coverageIntro}</p></div>
       <CoverageGrid entries={summerCoverage} variant="watch" />
     </section>
-    <section className="container platform-section"><p className="eyebrow">Choose your format</p><div className="platform-grid"><a href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer"><FaYoutube /><strong>YouTube</strong><span>Longer conversations</span></a><a href={socialProfileUrls.tiktok} target="_blank" rel="noopener noreferrer"><FaTiktok /><strong>TikTok</strong><span>Fast reactions and takes</span></a><a href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram /><strong>Instagram</strong><span>Reels, carousels, and art</span></a></div></section>
+    <section className="container platform-section"><p className="eyebrow">Choose your format</p><div className="platform-grid"><a href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer"><FaYoutube /><strong>YouTube</strong><span>Longer conversations</span></a><a href={socialProfileUrls.tiktok} target="_blank" rel="noopener noreferrer"><FaTiktok /><strong>TikTok</strong><span>Quick anime takes</span></a><a href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram /><strong>Instagram</strong><span>Reels, carousels, and art</span></a></div></section>
     <section className="page-cta"><div className="container"><p>Looking for the deeper written side?</p><Link className="primary-button" href="/senpai-notes">Read Senpai Notes <FiArrowUpRight /></Link></div></section><SiteFooter /></main>;
 }

@@ -31,7 +31,7 @@ export type FeaturedVideo = {
   platform: "YouTube" | "Instagram" | "TikTok" | "Site";
   url: string;
   thumbnail?: string;
-  category: "Latest video" | "Anime analysis" | "Donghua coverage" | "Recommendations" | "Reactions";
+  category: "Latest video" | "Anime analysis" | "Donghua coverage" | "Recommendations" | "Livestream clip";
   animeOrDonghuaTitle: string;
   description: string;
   homepageDescription?: string;
@@ -43,9 +43,9 @@ export type FeaturedVideo = {
   relatedRecommendationSlug?: string;
 };
 
-export const coverageSeason = "What’s Got My Attention";
+export const coverageSeason = "Summer 2026 Coverage";
 export const coverageIntro =
-  "Five shows I’m having the most fun with right now. Different genres, completely different vibes, and all worth putting on your radar.";
+  "Five anime picks from the Summer 2026 watch board.";
 
 export const summerCoverage: CoverageEntry[] = [
   {
@@ -61,7 +61,7 @@ export const summerCoverage: CoverageEntry[] = [
     coverageUrl: "/watch#tomb-raider-king",
     streaming: {
       label: "Watch on Crunchyroll",
-      url: "https://www.crunchyroll.com/",
+      url: "https://www.crunchyroll.com/series/GT00378123/tomb-raider-king",
     },
     featured: true,
     cta: "Why I recommend it",
@@ -79,7 +79,7 @@ export const summerCoverage: CoverageEntry[] = [
     coverageUrl: "/watch#heroine-saint-all-works-maid",
     streaming: {
       label: "Watch on Crunchyroll",
-      url: "https://www.crunchyroll.com/",
+      url: "https://www.crunchyroll.com/series/GT00378069",
     },
     cta: "Why I recommend it",
     relatedRecommendationSlug: "heroine-saint-all-works-maid",
@@ -96,7 +96,7 @@ export const summerCoverage: CoverageEntry[] = [
     coverageUrl: "/watch#exiled-heavy-knight",
     streaming: {
       label: "Watch on Crunchyroll",
-      url: "https://www.crunchyroll.com/",
+      url: "https://www.crunchyroll.com/series/GT00378018",
     },
     cta: "Why I recommend it",
     relatedRecommendationSlug: "exiled-heavy-knight",
@@ -111,10 +111,6 @@ export const summerCoverage: CoverageEntry[] = [
       "Cyberpunk is at its best when the technology actually raises uncomfortable questions. Ghost in the Shell still understands that.",
     status: "Recommended now",
     coverageUrl: "/watch#the-ghost-in-the-shell-2026",
-    streaming: {
-      label: "Watch on Prime Video",
-      url: "https://www.primevideo.com/",
-    },
     cta: "Why I recommend it",
     relatedRecommendationSlug: "the-ghost-in-the-shell-2026",
   },
@@ -130,7 +126,7 @@ export const summerCoverage: CoverageEntry[] = [
     coverageUrl: "/watch#the-cat-and-the-dragon",
     streaming: {
       label: "Watch on Crunchyroll",
-      url: "https://www.crunchyroll.com/",
+      url: "https://www.crunchyroll.com/series/GT00378117",
     },
     cta: "Why I recommend it",
     relatedRecommendationSlug: "the-cat-and-the-dragon",
@@ -140,102 +136,55 @@ export const summerCoverage: CoverageEntry[] = [
 export const featuredCoverage = summerCoverage.filter((entry) => entry.featured);
 export const currentlyCoveringLine = featuredCoverage.map((entry) => entry.canonicalTitle).join(" · ");
 
-export const featuredVideos: FeaturedVideo[] = [
+export const leadVideo: FeaturedVideo = {
+  slug: "cowboy-bebop-bell-peppers",
+  title: "Cowboy Bebop’s bell peppers and beef (hold the beef)",
+  platform: "Instagram",
+  url: "https://www.instagram.com/reel/DgcsfC-x6VU/",
+  category: "Livestream clip",
+  animeOrDonghuaTitle: "Cowboy Bebop",
+  description: "Jet made bell peppers and beef. The beef didn’t make the budget.",
+  cta: "Watch the clip",
+  featured: true,
+};
+
+export const selectedWorkVideos: FeaturedVideo[] = [
+  leadVideo,
   {
-    slug: "latest-youtube",
-    title: "Latest uploads on YouTube",
-    platform: "YouTube",
-    url: "https://m.youtube.com/@SenpaiS1lva/videos",
-    thumbnail: "/senpais1lva-brand-art.jpeg",
-    category: "Latest video",
-    animeOrDonghuaTitle: "Current feed",
-    description:
-      "The cleanest place to catch longer breakdowns, fresh reactions, and current video coverage without digging through every platform.",
-    homepageDescription:
-      "Start here first for longer breakdowns, fresh reactions, and current coverage without digging through every platform feed yourself.",
+    slug: "cheat-granting-mage-vs-overgeared",
+    title: "Cheat-Granting Mage vs. Overgeared",
+    platform: "Instagram",
+    url: "https://www.instagram.com/reel/DgNkUupAR-G/",
+    category: "Anime analysis",
+    animeOrDonghuaTitle: "Cheat-Granting Mage · Overgeared",
+    description: "Overgeared for the dub. Cheat-Granting Mage for the comedy. Which one are you actually watching?",
+    cta: "Watch the comparison",
     featured: true,
-    cta: "Watch on YouTube",
   },
+  {
+    slug: "lord-of-mysteries",
+    title: "My number-one donghua",
+    platform: "Site",
+    url: "/watch#donghua-pick",
+    category: "Donghua coverage",
+    animeOrDonghuaTitle: "Lord of Mysteries",
+    description: "If you want to get into donghua, this is where I’d start.",
+    cta: "See why I picked it",
+    featured: true,
+  },
+];
+
+export const featuredVideos: FeaturedVideo[] = [
+  ...selectedWorkVideos,
   {
     slug: "anime-has-more-to-say",
     title: "Anime has more to say",
     platform: "Instagram",
-    url: "https://www.instagram.com/reel/DaQZXg2NcXB/?igsh=MWQ5YzF0aGNyY291eA==",
-    thumbnail: "/senpais1lva-brand-art.jpeg",
+    url: "https://www.instagram.com/reel/DaQZXg2NcXB/",
     category: "Anime analysis",
     animeOrDonghuaTitle: "Anime culture",
-    description:
-      "A sharp entry point into the SenpaiS1lva lens: reactions are fun, but the conversation after the credits is where the good stuff lives.",
-    homepageDescription:
-      "A clean entry into the SenpaiS1lva lens: reactions are fun, but the real conversation starts after the credits.",
-    featured: true,
+    description: "The conversation after the credits is where the good stuff lives.",
     cta: "Watch the breakdown",
     relatedNoteSlug: "why-anime-loves-school",
   },
-  {
-    slug: "reaction-clips-that-open-conversation",
-    title: "Reaction clips that open the conversation",
-    platform: "Instagram",
-    url: "https://www.instagram.com/reel/DadRSn7tibw/?igsh=MTF3MWNjZ3NmNms4cQ==",
-    thumbnail: "/senpais1lva-profile.webp",
-    category: "Reactions",
-    animeOrDonghuaTitle: "Anime commentary",
-    description:
-      "Fast creator energy with a point of view: the kind of clip that gives fans a reason to keep talking after the reel ends.",
-    homepageDescription:
-      "Fast creator energy with a clear point of view, built to give fans something to argue with after the reel.",
-    featured: true,
-    cta: "Watch the reaction",
-    relatedNoteSlug: "the-fantasy-of-doing-everything-alone",
-    relatedRecommendationSlug: "hunter-x-hunter",
-  },
-  {
-    slug: "summer-donghua-coverage",
-    title: "What’s Got My Attention",
-    platform: "Site",
-    url: "/watch#summer-coverage",
-    thumbnail: "/cityscape.jpeg",
-    category: "Recommendations",
-    animeOrDonghuaTitle: currentlyCoveringLine,
-    description:
-      "Follow the five anime recommendations Silva is having the most fun with right now.",
-    featured: true,
-    cta: "See my coverage",
-    relatedRecommendationSlug: "tomb-raider-king",
-  },
-  {
-    slug: "recommendation-map",
-    title: "Find your next obsession",
-    platform: "Site",
-    url: "/recommendations",
-    thumbnail: "/cityscape.jpeg",
-    category: "Recommendations",
-    animeOrDonghuaTitle: "Anime and donghua picks",
-    description:
-      "Mood-first recommendations for viewers who want taste, context, and a reason to start instead of another recycled ranking.",
-    featured: true,
-    cta: "Explore all videos",
-    relatedRecommendationSlug: "link-click",
-  },
-  {
-    slug: "fast-reactions",
-    title: "Fast reactions and commentary",
-    platform: "TikTok",
-    url: "https://www.tiktok.com/@senpais1lva",
-    thumbnail: "/senpais1lva-profile.webp",
-    category: "Reactions",
-    animeOrDonghuaTitle: "Current anime moments",
-    description:
-      "Short-form reactions, quick reads, and the kind of anime moments that need one more person yelling about them with taste.",
-    featured: true,
-    cta: "Watch on TikTok",
-  },
 ];
-
-const selectedWorkSlugs = new Set([
-  "latest-youtube",
-  "anime-has-more-to-say",
-  "reaction-clips-that-open-conversation",
-]);
-
-export const selectedWorkVideos = featuredVideos.filter((video) => selectedWorkSlugs.has(video.slug));

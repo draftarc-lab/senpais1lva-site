@@ -87,7 +87,7 @@ const noteDrafts = [
     updatedDate: "2026-07-21",
     relatedAnimeOrDonghua: ["Hunter × Hunter", "Team-building arcs"],
     relatedRecommendationSlug: "hunter-x-hunter",
-    relatedVideoSlug: "reaction-clips-that-open-conversation",
+    relatedVideoSlug: "anime-has-more-to-say",
     relatedNoteSlugs: ["tournament-arcs-and-ritual"],
     socialImage: "/senpais1lva-social-card.jpg",
     featured: true,
