@@ -211,7 +211,7 @@ test("homepage hero logo hierarchy stays restrained and scoped", async () => {
   assert.match(globalCss, /\.nav-logo \{/);
 });
 
-test("paid SenpaiS1lva artwork is the only active creator brand imagery", async () => {
+test("the homepage uses the approved livestream still and keeps the paid art in the brand kit", async () => {
   const response = await renderPath("/");
   const html = await response.text();
   const sourceFiles = [
@@ -233,7 +233,11 @@ test("paid SenpaiS1lva artwork is the only active creator brand imagery", async 
   ];
 
   assert.equal(response.status, 200);
-  assert.match(html, /src="\/senpais1lva-brand-art\.jpeg"/);
+  assert.match(html, /src="\/senpais1lva-on-stream\.webp"/);
+  assert.match(html, /alt="Silva speaking on his livestream"/);
+  assert.match(html, /data-editorial-frame/);
+  assert.match(html, /Who Is Paying for All This\?/);
+  assert.match(html, /Pick your next watch\./);
   assert.match(html, /src="\/senpais1lva-profile\.webp"/);
   assert.match(source, /senpais1lva-avatar\.webp/);
   assert.match(source, /senpais1lva-social-card\.jpg/);

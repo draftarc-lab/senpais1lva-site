@@ -7,6 +7,8 @@ import { mediaKitUrl } from "./audience";
 import CoverageGrid from "./components/CoverageGrid";
 import LiveDetails from "./components/LiveDetails";
 import TrackedLink from "./components/TrackedLink";
+import EditorialMotion from "./components/EditorialMotion";
+import "./editorial-home.css";
 import FeaturedVideoGrid from "./components/FeaturedVideoGrid";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -56,25 +58,16 @@ const trustProof = [
 
 export default function Home() {
   return (
-    <main id="main-content" className="site-shell">
-      <div className="city-backdrop" aria-hidden="true" />
-      <div className="rain" aria-hidden="true" />
-
+    <main id="main-content" className="site-shell editorial-home">
       <SiteHeader />
-
-      <header className="masthead" aria-label="SenpaiS1lva creator banner">
-        <div className="container masthead-inner">
-          <span className="masthead-kicker">Creator headquarters</span>
-          <div className="masthead-name"><span>Senpai</span><strong>S1lva</strong></div>
-          <span className="masthead-meta">Anime · Donghua · Culture</span>
-        </div>
-      </header>
+      <EditorialMotion />
 
       <section id="top" className="hero container">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> Anime, culture & conversation</p>
           <h1>Anime has<br /><em>more to say.</em></h1>
           <p className="hero-intro">Anime and donghua takes on what works, what doesn’t, and why we’re still arguing after the credits.</p>
+          <div className="editorial-ctas">
           <div className="hero-actions">
             <TrackedLink event="homepage_featured_clip" className="primary-button" href={leadVideo.url} target="_blank" rel="noopener noreferrer"><FiPlay aria-hidden="true" /> Start here: Cowboy Bebop</TrackedLink>
           </div>
@@ -82,23 +75,47 @@ export default function Home() {
             <TrackedLink event="instagram_follow" className="text-link hero-secondary-link" href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</TrackedLink>
             <TrackedLink event="youtube_subscribe" className="text-link hero-secondary-link" href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</TrackedLink>
           </div>
-          <LiveDetails />
+          </div>
           <p className="creator-lane-signal" aria-label={`${currentCreatorSignal.label}: ${currentCreatorSignal.value}`}>
             <span>{currentCreatorSignal.label}</span>
             {currentCreatorSignal.value}
           </p>
         </div>
-        <div className="identity-stage">
-          <div className="logo-halo" aria-hidden="true" />
-          <Image className="hero-logo" src="/senpais1lva-brand-art.jpeg" alt="Paid SenpaiS1lva anime creator artwork" width={1670} height={1443} priority unoptimized />
-          <div className="identity-caption"><span>ANIME CREATOR</span><span>ANIME &amp; DONGHUA</span></div>
-        </div>
+        <figure className="editorial-portrait">
+          <Image src="/senpais1lva-on-stream.webp" alt="Silva speaking on his livestream" width={900} height={532} priority unoptimized />
+          <span className="editorial-sweep" aria-hidden="true" />
+          <figcaption><span>From the livestream<strong>Meet Silva</strong></span><span>SenpaiS1lva</span></figcaption>
+        </figure>
+        <div className="editorial-live"><span className="on-air-dot" aria-hidden="true" /><LiveDetails /></div>
         <nav className="command-strip" aria-label="Creator command center">
           <span className="command-status"><i aria-hidden="true" /> Explore</span>
           <div className="command-track">
             {commandLinks.map((item, index) => <Link href={item.href} key={item.label}><small>0{index + 1} · {item.meta}</small><strong>{item.label}</strong><FiArrowUpRight aria-hidden="true" /></Link>)}
           </div>
         </nav>
+      </section>
+
+      <section className="container editorial-frame" data-editorial-frame aria-labelledby="money-series-heading">
+        <div className="section-heading">
+          <div><p className="eyebrow">From the livestream</p><h2 id="money-series-heading">Who Is Paying for All This?</h2></div>
+          <Link className="editorial-link" href="/watch/who-is-paying-for-all-this">Explore the series <FiArrowUpRight aria-hidden="true" /></Link>
+        </div>
+        <p className="editorial-deck">Two anime, two very different grocery budgets.</p>
+        <div className="editorial-clip-grid">
+          <TrackedLink event="series_cowboy_bebop" href={leadVideo.url} target="_blank" rel="noopener noreferrer" className="editorial-clip">
+            <span aria-hidden="true" className="editorial-cover">No beef?</span><small>01 · Cowboy Bebop</small><strong>Bell peppers &amp; beef</strong><span className="clip-action">Watch clip <FiArrowUpRight aria-hidden="true" /></span>
+          </TrackedLink>
+          <TrackedLink event="series_campfire_cooking" href="https://www.instagram.com/reel/DghxDgZRvNL/" target="_blank" rel="noopener noreferrer" className="editorial-clip">
+            <span aria-hidden="true" className="editorial-cover">Who pays?</span><small>02 · Campfire Cooking</small><strong>Dinner isn’t free</strong><span className="clip-action">Watch clip <FiArrowUpRight aria-hidden="true" /></span>
+          </TrackedLink>
+        </div>
+      </section>
+
+      <section className="container editorial-frame editorial-watchlist" data-editorial-frame aria-labelledby="editorial-watchlist-heading">
+        <div className="section-heading"><div><p className="eyebrow">The watchlist</p><h2 id="editorial-watchlist-heading">Pick your next watch.</h2></div></div>
+        <Link href="/watch#donghua-pick"><span aria-hidden="true">01</span><strong>Lord of Mysteries</strong><small>Donghua</small></Link>
+        <Link href="/recommendations#quick-picks"><span aria-hidden="true">02</span><strong>NANA</strong><small>Drama</small></Link>
+        <Link href="/recommendations#quick-picks"><span aria-hidden="true">03</span><strong>Gundam Wing</strong><small>Mecha</small></Link>
       </section>
 
       <section id="topics" className="topic-rail" aria-label="Topics covered">
