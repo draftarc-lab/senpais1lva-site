@@ -1,6 +1,6 @@
 .creator-proof {
   --proof-surface: #141217;
-  --proof-accent: #ff91c6;
+  --proof-accent: #bc91e5;
 }
 .creator-proof.inner-page { background: var(--proof-surface); }
 .creator-proof a:focus-visible { outline-color: var(--proof-accent); }

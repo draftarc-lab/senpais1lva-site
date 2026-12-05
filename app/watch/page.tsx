@@ -18,9 +18,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function WatchPage() {
-  return <main id="main-content" className="inner-page watch-page"><SiteHeader /><PageHero eyebrow="Senpai Sayz" title={<>Watch the <em>conversation.</em></>} intro="Analysis, recommendations, livestream highlights, and the anime moments that deserve more than a passing take." />
+  return <main id="main-content" className="inner-page watch-page"><SiteHeader /><PageHero eyebrow="Senpai Sayz" title={<>Watch <em>SenpaiS1lva.</em></>} intro="Shorts, anime debates, and full replays from my Tuesday livestreams." />
     <section className="container page-section" aria-labelledby="recent-coverage">
-      <div className="page-section-heading"><div><p className="eyebrow">New from Silva</p><h2 id="recent-coverage">Recently covered.</h2></div><p>Shorts and Reels from the feed, not a personal watchlist.</p></div>
+      <div className="page-section-heading"><div><p className="eyebrow">Shorts and Reels</p><h2 id="recent-coverage">Recent clips</h2></div><p>From Trowa’s tears to the question of whether Yu Yu Hakusho counts as an isekai.</p></div>
       <div className="editorial-shelf">
         {recentlyCovered.map((post) => <article className="editorial-shelf-card" key={post.youtube}>
           <p className="eyebrow">{post.lane}</p><h3>{post.title}</h3>
@@ -48,6 +48,6 @@ export default function WatchPage() {
     <section id="summer-coverage" className="container watch-donghua-section"><div className="page-section-heading"><div><p className="eyebrow">From the archive</p><h2>{coverageSeason}</h2></div><p>{coverageIntro}</p></div>
       <CoverageGrid entries={summerCoverage} variant="watch" />
     </section>
-    <section className="container platform-section"><p className="eyebrow">Choose your format</p><div className="platform-grid"><a href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer"><FaYoutube /><strong>YouTube</strong><span>Shorts, full livestreams, and replays</span></a><a href={socialProfileUrls.tiktok} target="_blank" rel="noopener noreferrer"><FaTiktok /><strong>TikTok</strong><span>Quick anime takes</span></a><a href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram /><strong>Instagram</strong><span>Reels, carousels, and art</span></a></div></section>
-    <section className="page-cta"><div className="container"><p>Looking for the deeper written side?</p><Link className="primary-button" href="/senpai-notes">Read Senpai Notes <FiArrowUpRight /></Link></div></section><SiteFooter /></main>;
+    <section className="container platform-section"><p className="eyebrow">Find me online</p><div className="platform-grid"><a href={socialProfileUrls.youtube} target="_blank" rel="noopener noreferrer"><FaYoutube /><strong>YouTube</strong><span>Shorts, full livestreams, and replays</span></a><a href={socialProfileUrls.tiktok} target="_blank" rel="noopener noreferrer"><FaTiktok /><strong>TikTok</strong><span>Quick anime takes</span></a><a href={socialProfileUrls.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram /><strong>Instagram</strong><span>Reels and live highlights</span></a></div></section>
+    <section className="page-cta"><div className="container"><p>Rather read than watch?</p><Link className="primary-button" href="/senpai-notes">Read Senpai Notes <FiArrowUpRight /></Link></div></section><SiteFooter /></main>;
 }
