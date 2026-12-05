@@ -12,6 +12,7 @@ import FeaturedVideoGrid from "./components/FeaturedVideoGrid";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import { leadVideo, selectedWorkVideos } from "./coverage";
+import { latestFromSilva } from "./current-coverage";
 import { pageMetadata, socialProfileUrls } from "./seo";
 import { featuredNotes } from "./senpai-notes/data";
 
@@ -56,6 +57,15 @@ export default function Home() {
           <figcaption><span>From the livestream<strong>Meet Silva</strong></span><span>SenpaiS1lva</span></figcaption>
         </figure>
         <div className="editorial-live"><span className="on-air-dot" aria-hidden="true" /><LiveDetails /></div>
+      </section>
+
+      <section className="container home-utility home-latest" aria-labelledby="home-latest-heading">
+        <div>
+          <p className="eyebrow">Latest from Silva · <time dateTime={latestFromSilva.publishedOn}>{latestFromSilva.dateLabel}</time></p>
+          <h2 id="home-latest-heading">{latestFromSilva.title}</h2>
+          <p>{latestFromSilva.detail}</p>
+        </div>
+        <a className="editorial-link" href={latestFromSilva.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch on Instagram: ${latestFromSilva.title}`}>Watch on Instagram <FiArrowUpRight aria-hidden="true" /></a>
       </section>
 
       <section className="container editorial-frame home-series" data-editorial-frame aria-labelledby="money-series-heading">

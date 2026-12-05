@@ -8,8 +8,9 @@ import PageHero from "../components/PageHero";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { coverageIntro, coverageSeason, featuredVideos, summerCoverage } from "../coverage";
-import { animeMoneyReplay, recentlyCovered } from "../current-coverage";
+import { animeMoneyReplay, recentlyCovered, watchStarter } from "../current-coverage";
 import { pageMetadata, socialProfileUrls } from "../seo";
+import "../creator-entry.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Watch",
@@ -19,6 +20,21 @@ export const metadata: Metadata = pageMetadata({
 
 export default function WatchPage() {
   return <main id="main-content" className="inner-page watch-page"><SiteHeader /><PageHero eyebrow="Senpai Sayz" title={<>Watch <em>SenpaiS1lva.</em></>} intro="Shorts, anime debates, and full replays from my Tuesday livestreams." />
+    <section className="container watch-entry" aria-label="Pick what to watch first">
+      <article>
+        <p className="eyebrow">Shorts</p><h2>{watchStarter.title}</h2>
+        <p>I used to skip shows like NANA. Now it’s why I pay more attention to the quiet parts of Dungeon Meshi.</p>
+        <a className="primary-button" href={watchStarter.href} target="_blank" rel="noopener noreferrer">Start with a Short <FiArrowUpRight aria-hidden="true" /></a>
+      </article>
+      <article>
+        <p className="eyebrow">Full livestreams</p><h2>Who Is Paying for All This?</h2>
+        <p>Jet can’t afford beef. Mukoda’s feeding a whole party. Who’s covering the tab?</p>
+        <div className="creator-entry-actions">
+          <a className="primary-button" href={animeMoneyReplay} target="_blank" rel="noopener noreferrer">Watch a full livestream <FiArrowUpRight aria-hidden="true" /></a>
+          <Link className="editorial-link" href="/watch/who-is-paying-for-all-this">Watch the clips</Link>
+        </div>
+      </article>
+    </section>
     <section className="container page-section" aria-labelledby="recent-coverage">
       <div className="page-section-heading"><div><p className="eyebrow">Shorts and Reels</p><h2 id="recent-coverage">Recent clips</h2></div><p>From Trowa’s tears to the question of whether Yu Yu Hakusho counts as an isekai.</p></div>
       <div className="editorial-shelf">
@@ -33,13 +49,6 @@ export default function WatchPage() {
     </section>
     <section className="container page-section"><div className="page-section-heading"><div><p className="eyebrow">Watch first</p><h2>Start with these.</h2></div><p>An anime debate, a livestream laugh, and a donghua worth getting into.</p></div>
       <FeaturedVideoGrid videos={featuredVideos.filter((video) => video.featured)} />
-    </section>
-    <section className="container page-section">
-      <div className="editorial-shelf-card">
-        <p className="eyebrow">Livestream highlights</p><h2>Who Is Paying for All This?</h2>
-        <p>From Cowboy Bebop’s missing beef to Mukoda’s grocery bill, somebody in anime has to cover the tab.</p>
-        <div className="editorial-shelf-actions"><a className="primary-button" href={animeMoneyReplay} target="_blank" rel="noopener noreferrer">Full replay on YouTube</a><Link className="editorial-link" href="/watch/who-is-paying-for-all-this">Watch the clips</Link></div>
-      </div>
     </section>
     <section id="donghua-pick" className="container page-section donghua-pick">
       <div className="page-section-heading"><div><p className="eyebrow">Silva’s donghua pick</p><h2>Lord of Mysteries</h2></div><p>My number-one donghua. Come for the occult mystery, stay for a world that makes you want to figure out how everything works.</p></div>
