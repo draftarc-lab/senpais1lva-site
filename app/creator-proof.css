@@ -19,7 +19,7 @@
   text-shadow: none;
 }
 .creator-about-hero h1 { font-size: clamp(50px, 7.6vw, 94px); }
-.creator-about-hero h1 em { font-weight: inherit; font-style: normal; color: var(--proof-accent); }
+.creator-about-hero h1 em { font-weight: inherit; font-style: normal; color: #bb1684; }
 .creator-about-copy { max-width: 43ch; color: #ddd0dc; font: 400 16px/1.56 Arial, Helvetica, sans-serif; }
 .creator-about-hero .eyebrow,.creator-samples .eyebrow { color: #f3a9d0; margin-bottom: 12px; }
 .creator-proof-portrait {
@@ -60,7 +60,7 @@
 .creator-sample h3 { margin: 14px 0 7px; color: #f8f4ee; font: 800 clamp(20px, 2.35vw, 28px)/1.09 Arial, Helvetica, sans-serif; letter-spacing: -.035em; }
 .creator-sample p { margin: 0 0 13px; color: #ddd0dc; font: 400 14px/1.55 Arial, Helvetica, sans-serif; }
 .creator-sample a { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; color: #fff0f8; }
-.creator-sample a:hover { color: var(--proof-accent); }
+.creator-sample a:hover { color: #e64bb3; }
 @media (max-width: 800px) {
   .creator-about-hero,.creator-sample-grid { grid-template-columns: minmax(0, 1fr); }
   .creator-about-hero { gap: 16px; }
