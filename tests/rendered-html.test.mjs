@@ -434,3 +434,29 @@ test("Watch and series advertise real, published clips and the Tuesday live give
   for (const id of ["tGZvM7Iv-LU", "P4H6qqfE43E", "QHo8wWQtYsE", "cbayak_pn0I"]) assert.ok(watch.includes(id));
   for (const id of ["TLQWib6mclo", "qGoi1rod_TI", "tGZvM7Iv-LU"]) assert.ok(series.includes(id));
 });
+
+test("About shows Silva’s real livestream portrait and three published entry points", async () => {
+  const response = await renderPath("/about");
+  const body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, /src="\/senpais1lva-on-stream\.webp"/);
+  assert.match(body, /Get to know me in three clips/);
+  for (const id of ["oWIB7PY9i7k", "QHo8wWQtYsE", "qGoi1rod_TI"]) assert.ok(body.includes(id));
+});
+
+test("Work samples precede the pitch, and the anime money note links both directions", async () => {
+  const work = await (await renderPath("/work-with-me")).text();
+  assert.ok(work.indexOf('id="work-samples"') >= 0);
+  assert.ok(work.indexOf('id="work-samples"') < work.indexOf("Sponsored short-form videos"));
+  for (const id of ["DgKr6-1N1oH", "TLQWib6mclo", "nzQERyZv5zs"]) assert.ok(work.includes(id));
+  const path = "/senpai-notes/who-is-paying-for-all-this";
+  const index = await (await renderPath("/senpai-notes")).text();
+  const noteResponse = await renderPath(path);
+  const note = await noteResponse.text();
+  const series = await (await renderPath("/watch/who-is-paying-for-all-this")).text();
+  assert.equal(noteResponse.status, 200);
+  assert.ok(index.includes(path) && series.includes(path));
+  assert.match(note, /href="https:\/\/www\.youtube\.com\/watch\?v=TLQWib6mclo"/);
+  assert.match(note, /href="\/watch\/who-is-paying-for-all-this"/);
+  assert.match(note, /"@type":"Article"/);
+});
