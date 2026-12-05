@@ -111,7 +111,7 @@ test("renders verified work with me proof without visible raw email text", async
   assert.match(html, /Who watches my work/);
   assert.match(html, /View media kit/);
   assert.doesNotMatch(html, /16\.5K/);
-  assert.match(html, /Partnership inquiry/);
+  assert.match(html, /Email me about a project/);
   assert.doesNotMatch(html, />animejay89@gmail\.com</);
 });
 
@@ -436,4 +436,31 @@ test("Work samples precede the pitch, and the anime money note links both direct
   assert.match(note, /href="https:\/\/www\.youtube\.com\/watch\?v=TLQWib6mclo"/);
   assert.match(note, /href="\/watch\/who-is-paying-for-all-this"/);
   assert.match(note, /"@type":"Article"/);
+});
+
+test("new viewers reach a short and a full replay before recent clips and the archive", async () => {
+  const page = await (await renderPath("/watch")).text();
+  const start = page.indexOf('class="container watch-entry"');
+  const recent = page.indexOf('id="recent-coverage"');
+  assert.ok(start >= 0 && start < recent && recent < page.indexOf('id="summer-coverage"'));
+  const choices = page.slice(start, recent);
+  assert.match(choices, /QHo8wWQtYsE[\s\S]*Start with a Short/);
+  assert.match(choices, /TLQWib6mclo[\s\S]*Watch a full livestream/);
+});
+
+test("brand samples have bookable formats and contact opens a prefilled brief", async () => {
+  const page = await (await renderPath("/work-with-me")).text();
+  const brief = page.match(/href="(mailto:[^"]+body=[^"]+)"/)?.[1];
+  assert.ok(brief);
+  const form = new URL(brief.replaceAll("&amp;", "&")).searchParams.get("body");
+  for (const label of ["Brand / project:", "What you’d like me to make:", "Timing:", "Budget range (if known):"]) assert.ok(form.includes(label));
+  for (const value of ["Convention coverage", "Livestream integration", "A sponsored Short", "2.4K", "3,031", "9,453", 'datetime="2026-12-02"', 'datetime="2026-12-03"']) assert.ok(page.toLowerCase().includes(value.toLowerCase()), value);
+});
+
+test("homepage dates the latest published clip separately from starter picks", async () => {
+  const page = await (await renderPath("/")).text();
+  const start = page.indexOf('aria-labelledby="home-latest-heading"');
+  const end = page.indexOf('id="featured"');
+  assert.ok(start >= 0 && start < end);
+  assert.match(page.slice(start, end), /Latest from Silva[\s\S]*datetime="2026-12-04"[\s\S]*DghxDgZRvNL/i);
 });

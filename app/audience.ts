@@ -18,3 +18,10 @@ export const partnershipAudienceProof = [
     value: "Anime, donghua, entertainment, gaming, technology, conventions, and culture-forward brands.",
   },
 ];
+
+// Platform-reported counts via Metricool. The reporting date differs by platform.
+export const audienceSnapshot = [
+  { platform: "YouTube", count: "2.4K", unit: "subscribers", date: "2026-12-02", dateLabel: "Dec 2, 2026" },
+  { platform: "Instagram", count: "3,031", unit: "followers", date: "2026-12-03", dateLabel: "Dec 3, 2026" },
+  { platform: "Facebook", count: "9,453", unit: "followers", date: "2026-12-03", dateLabel: "Dec 3, 2026" },
+] as const;

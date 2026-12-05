@@ -33,3 +33,17 @@ export const recentlyCovered = [
 ] as const;
 
 export const animeMoneyReplay = "https://www.youtube.com/watch?v=TLQWib6mclo";
+
+// Change this one entry when a new public clip is selected. Keep its original publish date.
+export const latestFromSilva = {
+  title: "Campfire Cooking’s real sugar daddy",
+  detail: "Fel gets meat. Ninrir gets sweets. Mukoda gets the grocery bill.",
+  publishedOn: "2026-12-04",
+  dateLabel: "Dec 4, 2026",
+  href: "https://www.instagram.com/reel/DghxDgZRvNL/",
+} as const;
+
+export const watchStarter = {
+  title: "How NANA changed the way I watch anime",
+  href: "https://www.youtube.com/shorts/QHo8wWQtYsE",
+} as const;
