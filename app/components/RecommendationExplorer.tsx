@@ -6,7 +6,7 @@ import { FiArrowUpRight, FiRefreshCw, FiSearch } from "react-icons/fi";
 import { recommendationGroups, recommendations, type Recommendation } from "../recommendations/data";
 
 const typeFilters = ["All", "Anime", "Donghua"] as const;
-const commitmentFilters = ["Any length", "Short watch", "Weekend watch", "Long watch", "Currently airing"] as const;
+const commitmentFilters = ["Any length", "Short watch", "Weekend watch", "Long watch"] as const;
 
 function titleCaseType(type: Recommendation["type"]) {
   return type === "donghua" ? "Donghua" : "Anime";
