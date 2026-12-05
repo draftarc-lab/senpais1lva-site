@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 const partnershipEmail = "animejay89@gmail.com";
 
 const socialLinks = [
-  { name: "YouTube", handle: "@SenpaiS1lva", description: "Longer breakdowns, recommendations, and conversations that need room to breathe.", href: socialProfileUrls.youtube, icon: FaYoutube, priority: true },
+  { name: "YouTube", handle: "@SenpaiS1lva", description: "Shorts, longer breakdowns, and the full Tuesday live.", href: socialProfileUrls.youtube, icon: FaYoutube, priority: true },
   { name: "TikTok", handle: "@senpais1lva", description: "Quick takes, recommendations, and the anime moments we need to talk about.", href: socialProfileUrls.tiktok, icon: FaTiktok, priority: true },
   { name: "Instagram", handle: "@senpais1lva", description: "Reels, livestream highlights, and conversations that keep going in the comments.", href: socialProfileUrls.instagram, icon: FaInstagram, priority: false },
   { name: "Facebook", handle: "SenpaiS1lva", description: "Clips, community discussion, and a little organized anime chaos.", href: socialProfileUrls.facebook, icon: FaFacebookF, priority: false },
@@ -112,7 +112,7 @@ export default function Home() {
       </section>
 
       <section className="container editorial-frame editorial-watchlist" data-editorial-frame aria-labelledby="editorial-watchlist-heading">
-        <div className="section-heading"><div><p className="eyebrow">The watchlist</p><h2 id="editorial-watchlist-heading">Pick your next watch.</h2></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Silva’s picks</p><h2 id="editorial-watchlist-heading">Pick your next watch.</h2></div><Link className="editorial-link" href="/recommendations#season-picks">See my fall picks <FiArrowUpRight aria-hidden="true" /></Link></div>
         <Link href="/watch#donghua-pick"><span aria-hidden="true">01</span><strong>Lord of Mysteries</strong><small>Donghua</small></Link>
         <Link href="/recommendations#quick-picks"><span aria-hidden="true">02</span><strong>NANA</strong><small>Drama</small></Link>
         <Link href="/recommendations#quick-picks"><span aria-hidden="true">03</span><strong>Gundam Wing</strong><small>Mecha</small></Link>

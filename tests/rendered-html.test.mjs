@@ -414,3 +414,23 @@ test("click endpoint accepts named events and rejects arbitrary data", async () 
   assert.equal((await POST(make("event=live_youtube&email=extra"))).status, 400);
   assert.equal((await POST(make("event=unknown"))).status, 400);
 });
+
+test("season picks are explicit and the archived picks are never sold as current coverage", async () => {
+  const body = await (await renderPath("/recommendations")).text();
+  const dataSource = await readFile(new URL("../app/recommendations/data.ts", import.meta.url), "utf8");
+  const season = body.slice(body.indexOf('id="season-picks"'), body.indexOf('id="quick-picks"'));
+  for (const title of ["Fool Night", "The World’s Strongest Witch", "Overgeared", "The Laid-Off Cheat-Granting Mage"]) assert.match(season, new RegExp(title));
+  assert.match(season, /netflix\.com\/title\/81991076/);
+  assert.match(dataSource, /groups: \["Summer 2026 Archive"\]/);
+  assert.doesNotMatch(dataSource, /Currently Airing|actively covering right now/);
+});
+
+test("Watch and series advertise real, published clips and the Tuesday live gives YouTube priority", async () => {
+  const home = await (await renderPath("/")).text();
+  const watch = await (await renderPath("/watch")).text();
+  const series = await (await renderPath("/watch/who-is-paying-for-all-this")).text();
+  assert.match(home, /Live Tuesdays at 9 PM ET[\s\S]*Watch live on YouTube[\s\S]*Also on Instagram/);
+  assert.match(home, /href="\/recommendations#season-picks"/);
+  for (const id of ["tGZvM7Iv-LU", "P4H6qqfE43E", "QHo8wWQtYsE", "cbayak_pn0I"]) assert.ok(watch.includes(id));
+  for (const id of ["TLQWib6mclo", "qGoi1rod_TI", "tGZvM7Iv-LU"]) assert.ok(series.includes(id));
+});

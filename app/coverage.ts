@@ -74,7 +74,7 @@ export const summerCoverage: CoverageEntry[] = [
     contentType: "anime",
     genres: ["Romance", "Comedy", "Fantasy"],
     description:
-      "Melody might be destined to save the world, but she’d honestly rather perfect her maid work. Funny, charming, and one of my favorite romances this season.",
+      "Melody might be destined to save the world, but she’d honestly rather perfect her maid work. Funny, charming, and one of my favorite romances that summer.",
     status: "Recommended now",
     coverageUrl: "/watch#heroine-saint-all-works-maid",
     streaming: {

@@ -21,11 +21,12 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:tuesday-live@senpais1lva.com
-DTSTAMP:20261204T211500Z
+DTSTAMP:20261204T232000Z
+SEQUENCE:1
 DTSTART;TZID=America/New_York:20261208T210000
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:SenpaiS1lva Tuesday Live
-DESCRIPTION:Anime and donghua talk live on YouTube and Instagram.
-URL:https://www.senpais1lva.com/watch
+DESCRIPTION:Full live on YouTube. Also on Instagram.
+URL:https://www.youtube.com/@SenpaiS1lva/streams
 END:VEVENT
 END:VCALENDAR

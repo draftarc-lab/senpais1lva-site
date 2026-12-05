@@ -53,3 +53,17 @@
 .editorial-shelf-card h2, .editorial-shelf-card h3 { margin-block: 8px; }
 .editorial-shelf-card > p:not(.eyebrow) { margin-block: 8px 16px; font-size: 1rem; }
 .editorial-shelf-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+
+.hero-live .live-primary {
+  color: #23121f;
+  background: #ff91c6;
+  border-color: #ff91c6;
+  text-decoration: none;
+  letter-spacing: .025em;
+  text-transform: none;
+  border-radius: 4px;
+  padding: 0 10px;
+  min-height: 44px;
+}
+.hero-live .live-primary:hover,
+.hero-live .live-primary:focus-visible { background: #ffb5d9; border-color: #ffb5d9; }

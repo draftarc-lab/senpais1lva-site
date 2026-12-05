@@ -9,8 +9,8 @@ export type RecommendationGroup =
   | "Donghua Gateway"
   | "Character-Driven"
   | "Easy Weekend Watch"
-  | "Currently Airing";
-export type CommitmentLevel = "Short watch" | "Weekend watch" | "Long watch" | "Currently airing";
+  | "Summer 2026 Archive";
+export type CommitmentLevel = "Short watch" | "Weekend watch" | "Long watch";
 
 export type Recommendation = {
   slug: string;
@@ -169,12 +169,12 @@ const coverageRecommendations: Recommendation[] = summerCoverage.map((show) => (
   genres: show.genres,
   mood: show.genres.slice(0, 3).join(", "),
   moodGroups: show.contentType === "donghua" ? ["Donghua gateway", show.genres[0]] : [show.genres[0]],
-  commitment: show.status.toLowerCase().includes("airing") ? "Currently airing" : "Weekend watch",
+  commitment: "Weekend watch",
   whySilvaRecommends: show.description,
-  bestFitViewer: "Viewers who want to follow what Silva is actively covering right now.",
+  bestFitViewer: "Viewers exploring Silva’s picks from Summer 2026.",
   externalAvailability: show.streaming,
   image: show.image ?? "/cityscape.jpeg",
-  groups: ["Currently Airing", "Donghua Gateway"],
+  groups: ["Summer 2026 Archive"],
   featured: show.featured,
   relatedCoverageSlug: show.slug,
 }));
@@ -183,7 +183,7 @@ export const recommendations: Recommendation[] = [...foundationalRecommendations
 
 export const recommendationGroups: RecommendationGroup[] = [
   "Start Here",
-  "Currently Airing",
+  "Summer 2026 Archive",
   "Donghua Gateway",
   "Hidden Gems",
   "Dark and Psychological",
