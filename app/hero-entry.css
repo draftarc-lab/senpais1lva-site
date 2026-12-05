@@ -56,8 +56,8 @@
 
 .hero-live .live-primary {
   color: #23121f;
-  background: #ff91c6;
-  border-color: #ff91c6;
+  background: #bc91e5;
+  border-color: #bc91e5;
   text-decoration: none;
   letter-spacing: .025em;
   text-transform: none;
@@ -66,4 +66,4 @@
   min-height: 44px;
 }
 .hero-live .live-primary:hover,
-.hero-live .live-primary:focus-visible { background: #ffb5d9; border-color: #ffb5d9; }
+.hero-live .live-primary:focus-visible { background: #d4b2f4; border-color: #d4b2f4; }

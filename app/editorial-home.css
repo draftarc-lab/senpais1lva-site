@@ -41,6 +41,7 @@
 .editorial-watchlist>a:hover strong,.editorial-watchlist>a:focus-visible strong { color:var(--editorial-accent); }
 @media(max-width:800px) {
   .editorial-home .hero { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .editorial-home .hero-copy { order:initial; }
   .editorial-home .hero h1 { font-size:clamp(44px,14vw,76px); }
   .editorial-frame .section-heading { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; }
   .editorial-frame .section-heading>a { min-height:38px; display:inline-flex; align-items:center; }
