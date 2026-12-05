@@ -67,7 +67,14 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
   return <main id="main-content" className="inner-page article-page"><JsonLd data={articleJsonLd} /><JsonLd data={breadcrumbs} /><SiteHeader />
     <article><header className="article-header container"><Link href="/senpai-notes"><FiArrowLeft /> All Senpai Notes</Link><p className="eyebrow">{note.category} · {note.lens}</p><h1>{note.title}</h1><p>{note.excerpt}</p><div><span>SenpaiS1lva</span><time dateTime={note.publishDate}>{note.publishDate}</time>{note.updatedDate && <time dateTime={note.updatedDate}>Updated {note.updatedDate}</time>}<span>{note.readingTime}</span></div>{note.relatedAnimeOrDonghua.length > 0 && <div className="article-topic-list" aria-label="Related anime or donghua">{note.relatedAnimeOrDonghua.map((item) => <span key={item}>{item}</span>)}</div>}</header>
-      <div className="article-body container">{note.paragraphs.map((paragraph, index) => <p className={index === 0 ? "article-lede" : ""} key={paragraph}>{paragraph}</p>)}<aside><span>Question for the circle</span><blockquote>{note.question}</blockquote></aside></div>
+      <div className="article-body container">
+        {note.paragraphs.map((paragraph, index) => <p className={index === 0 ? "article-lede" : ""} key={paragraph}>{paragraph}</p>)}
+        {note.replay && <div className="editorial-shelf-actions" aria-label="Watch the livestream">
+          <a className="primary-button" href={note.replay.url} target="_blank" rel="noopener noreferrer">Watch the full replay on YouTube <FiArrowUpRight aria-hidden="true" /></a>
+          <Link className="editorial-link" href={note.replay.seriesPath}>Watch the short clips <FiArrowUpRight aria-hidden="true" /></Link>
+        </div>}
+        <aside><span>Question for the circle</span><blockquote>{note.question}</blockquote></aside>
+      </div>
     </article>
     <section className="container related-content-section" aria-labelledby="related-content-heading">
       <div className="page-section-heading"><div><p className="eyebrow">Keep exploring</p><h2 id="related-content-heading">Follow the thread.</h2></div></div>

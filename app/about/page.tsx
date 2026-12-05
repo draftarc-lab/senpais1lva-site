@@ -2,21 +2,67 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import PageHero from "../components/PageHero";
+import CreatorSamples from "../components/CreatorSamples";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { pageMetadata } from "../seo";
+import "../creator-proof.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
-  description: "Meet Jonathan, the creator behind SenpaiS1lva and the anime, donghua, culture, psychology, and philosophy conversations behind the brand.",
+  title: "Meet Silva",
+  description: "Meet Silva, the creator behind SenpaiS1lva. Get to know his anime and donghua takes through Gundam Wing, NANA, and Cowboy Bebop.",
   path: "/about",
   image: "/senpais1lva-social-card.jpg",
 });
 
+const aboutSamples = [
+  {
+    format: "Character analysis",
+    title: "Who is Trowa Barton, really?",
+    detail: "A pilot with no name takes somebody else’s. What he chooses to fight for tells me more than the name ever did.",
+    href: "https://www.youtube.com/shorts/oWIB7PY9i7k",
+    action: "Watch the Gundam Wing breakdown",
+  },
+  {
+    format: "How my taste changed",
+    title: "NANA made me watch differently",
+    detail: "I used to skip shows like NANA. Now it’s the reason I pay more attention to the quieter moments in Dungeon Meshi.",
+    href: "https://www.youtube.com/shorts/QHo8wWQtYsE",
+    action: "Watch the NANA clip",
+  },
+  {
+    format: "From the livestream",
+    title: "Bell peppers and beef. No beef.",
+    detail: "Jet serves dinner and tells you everything you need to know about the crew’s finances. Spike would probably prefer the beef.",
+    href: "https://www.youtube.com/shorts/qGoi1rod_TI",
+    action: "Watch the Cowboy Bebop clip",
+  },
+] as const;
+
 export default function AboutPage() {
-  return <main id="main-content" className="inner-page about-page"><SiteHeader /><PageHero eyebrow="Behind the name" title={<>Meet the creator behind <em>SenpaiS1lva.</em></>} intro="A longtime anime fan, a seinen guy with a soft spot for isekai, and the friend who never stops at ‘that episode was fire.’" />
-    <section className="container about-story"><div className="about-portrait"><Image src="/senpais1lva-profile.webp" alt="Paid anime artwork representing Jonathan, the creator behind SenpaiS1lva" fill sizes="(max-width: 800px) 100vw, 46vw" priority unoptimized /></div><article><p className="eyebrow">Jonathan · Creator &amp; host</p><h2>The senpai part is a responsibility.</h2><p>SenpaiS1lva was built around a simple idea: anime deserves conversations with personality and substance. Jonathan brings the enthusiasm of a fan, the curiosity of a researcher, and just enough sarcasm to keep the seminar from feeling like homework.</p><p>The content moves between anime analysis, recommendations, donghua discovery, and deeper questions about psychology, philosophy, culture, history, and why certain stories stay with us long after the credits.</p><blockquote>“I want longtime fans to see something new, and newcomers to understand why this medium matters.”</blockquote></article></section>
-    <section className="container values-section"><div className="page-section-heading"><div><p className="eyebrow">The approach</p><h2>What guides the work.</h2></div></div><div className="values-grid"><article><span>01</span><h3>Curiosity first</h3><p>The best content opens a conversation instead of pretending to finish it.</p></article><article><span>02</span><h3>No gatekeeping</h3><p>Knowledge should make anime more inviting, not become a weapon against newer fans.</p></article><article><span>03</span><h3>Human over polished</h3><p>Real opinions, real enthusiasm, and room for the audience to disagree.</p></article></div></section>
-    <section className="page-cta"><div className="container"><p>Ready to see what that looks like?</p><Link className="primary-button" href="/watch">Watch Senpai Sayz <FiArrowUpRight /></Link></div></section><SiteFooter /></main>;
+  return (
+    <main id="main-content" className="inner-page about-page creator-proof">
+      <SiteHeader />
+      <header className="container creator-about-hero">
+        <div>
+          <p className="eyebrow">Jonathan · Creator &amp; host</p>
+          <h1>I’m <em>Silva.</em></h1>
+          <p className="creator-about-copy">I’m a seinen guy with a soft spot for isekai, and I rewatch Gundam Wing every year. I talk anime and donghua, and I’m usually the friend who keeps the argument going after the credits.</p>
+          <p className="creator-about-copy">I’ll tell you when the fights are good. I’m more interested in why a character makes a choice you can’t stop arguing about.</p>
+        </div>
+        <figure className="creator-proof-portrait">
+          <Image src="/senpais1lva-on-stream.webp" alt="Silva speaking on his Gundam Wing livestream" width={900} height={532} priority unoptimized />
+          <figcaption>From the Gundam Wing livestream</figcaption>
+        </figure>
+      </header>
+      <CreatorSamples eyebrow="Start here" heading="Get to know me in three clips." samples={aboutSamples} />
+      <section className="page-cta">
+        <div className="container">
+          <p>I go live Tuesdays at 9 PM ET. The full show is on YouTube, and I’m also on Instagram.</p>
+          <Link className="primary-button" href="/watch">See more clips <FiArrowUpRight aria-hidden="true" /></Link>
+        </div>
+      </section>
+      <SiteFooter />
+    </main>
+  );
 }

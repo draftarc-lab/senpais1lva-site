@@ -1,3 +1,5 @@
+import { animeMoneyReplay } from "../current-coverage";
+
 export type SenpaiNote = {
   title: string;
   slug: string;
@@ -11,6 +13,7 @@ export type SenpaiNote = {
   readingTime: string;
   relatedAnimeOrDonghua: string[];
   relatedVideoSlug?: string;
+  replay?: { url: string; seriesPath: string };
   relatedRecommendationSlug?: string;
   relatedNoteSlugs: string[];
   socialImage: string;
@@ -25,6 +28,28 @@ function calculateReadingTime(paragraphs: string[]) {
 }
 
 const noteDrafts = [
+  {
+    slug: "who-is-paying-for-all-this",
+    category: "Economics",
+    lens: "Who foots the bill?",
+    title: "Who Is Paying for All This?",
+    summary: "From Cowboy Bebop’s missing beef to Campfire Cooking’s grocery bill, who pays to keep the adventure going?",
+    homepageSummary: "Jet’s missing beef and Mukoda’s grocery bill tell you a lot about who keeps the adventure going.",
+    excerpt: "Jet’s making bell peppers and beef. There’s just one problem with that name.",
+    publishDate: "2026-12-05",
+    relatedAnimeOrDonghua: ["Cowboy Bebop", "Campfire Cooking in Another World"],
+    replay: { url: animeMoneyReplay, seriesPath: "/watch/who-is-paying-for-all-this" },
+    relatedNoteSlugs: ["the-fantasy-of-doing-everything-alone"],
+    socialImage: "/senpais1lva-social-card.jpg",
+    featured: true,
+    question: "Who’s getting stuck with the bill in your favorite anime?",
+    paragraphs: [
+      "There’s no beef. That’s the whole joke in the first episode of Cowboy Bebop, and it tells you how broke the crew is before anybody has to show you a bank account. Jet’s still got to put dinner on the table. He just can’t put everything he promised on it.",
+      "Then there’s Campfire Cooking. Fel gets meat. Ninrir gets sweets. Mukoda, the guy shopping and cooking, is the one eating on a budget. Tell me that man isn’t the real sugar daddy of this show.",
+      "That’s the part I wanted to talk about on the live. Anime will show you what it costs the hero to win a fight. It’s a little less interested in who makes dinner after. Follow the grocery bill and suddenly the guy doing the shopping looks a lot less like a side character.",
+      "Bebop makes you laugh at what’s missing from the plate. Campfire Cooking makes you laugh at how much everybody expects on theirs. Put those two dinners next to each other and I start looking for the person doing the work the next time a hero says they did it all on their own.",
+    ],
+  },
   {
     slug: "why-anime-loves-school",
     category: "Culture",

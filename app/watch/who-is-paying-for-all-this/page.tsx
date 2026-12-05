@@ -27,6 +27,7 @@ export default function AnimeMoneySeries() {
     <section className="container page-section" aria-labelledby="series-clips">
       <div className="page-section-heading"><div><p className="eyebrow">From the live</p><h2 id="series-clips">Watch the clips.</h2></div><p>Start with the Bebop crew’s struggle meal. Then see what happens when you have to feed a legendary wolf.</p></div>
       <p><a className="primary-button" href={animeMoneyReplay} target="_blank" rel="noopener noreferrer">Watch the full replay on YouTube</a></p>
+      <p><Link className="editorial-link" href="/senpai-notes/who-is-paying-for-all-this">Read my Senpai Note on who pays the bill</Link></p>
       <div className="editorial-shelf">
         {clips.map((clip, index) => <article key={clip.id} id={clip.id} className="editorial-shelf-card">
           <p className="eyebrow">{clip.show}</p><h3>{clip.title}</h3><p>{clip.take}</p>
