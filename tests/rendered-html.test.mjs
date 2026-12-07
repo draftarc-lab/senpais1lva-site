@@ -25,8 +25,8 @@ async function renderPath(pathname) {
   return response;
 }
 
-test("renders phase 3 creator authority on the homepage", async () => {
-  const response = await renderPath("/");
+test("renders phase 3 creator authority on Explore", async () => {
+  const response = await renderPath("/explore");
   const html = await response.text();
 
   assert.equal(response.status, 200);
@@ -161,6 +161,7 @@ test("renders robots, sitemap, and accessible 404", async () => {
   assert.equal(robots.status, 200);
   assert.match(robotsText, /Sitemap: https:\/\/senpais1lva\.com\/sitemap\.xml/);
   assert.equal(sitemap.status, 200);
+  assert.ok(sitemapText.includes("https://senpais1lva.com/explore"));
   assert.match(sitemapText, /https:\/\/senpais1lva\.com\/senpai-notes\/tournament-arcs-and-ritual/);
   assert.equal(missing.status, 404);
   assert.match(missingHtml, /This page drifted off schedule/);
@@ -210,11 +211,11 @@ test("homepage hero logo hierarchy stays restrained and scoped", async () => {
   assert.match(globalCss, /\.nav-logo \{/);
 });
 
-test("the homepage uses the approved livestream still and keeps the paid art in the brand kit", async () => {
-  const response = await renderPath("/");
+test("Explore uses the approved livestream still and keeps the paid art in the brand kit", async () => {
+  const response = await renderPath("/explore");
   const html = await response.text();
   const sourceFiles = [
-    "../app/page.tsx",
+    "../app/EditorialExplore.tsx",
     "../app/layout.tsx",
     "../app/globals.css",
     "../app/coverage.ts",
@@ -248,8 +249,8 @@ test("the homepage uses the approved livestream still and keeps the paid art in 
   }
 });
 
-test("homepage hero copy and secondary cta stay warm and accessible", async () => {
-  const response = await renderPath("/");
+test("Explore hero copy and secondary cta stay warm and accessible", async () => {
+  const response = await renderPath("/explore");
   const html = await response.text();
   const css = await readFile(new URL("../app/hero-entry.css", import.meta.url), "utf8");
   const layoutSource = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
@@ -264,7 +265,7 @@ test("homepage hero copy and secondary cta stay warm and accessible", async () =
 });
 
 test("start-here links lead to an actual reel and the archive remains available", async () => {
-  const response = await renderPath("/");
+  const response = await renderPath("/explore");
   const html = await response.text();
   const css = await readFile(new URL("../app/donghua.css", import.meta.url), "utf8");
   const watchResponse = await renderPath("/watch#summer-coverage");
@@ -282,18 +283,18 @@ test("start-here links lead to an actual reel and the archive remains available"
   assert.match(css, /\.coverage-strip-cta \{[\s\S]*min-height: 32px;[\s\S]*border: 1px solid rgba\(238,233,226,\.2\)/);
 });
 
-test("homepage trims duplicate navigation without losing discovery links", async () => {
-  const html = await (await renderPath("/")).text();
+test("Explore trims duplicate navigation without losing discovery links", async () => {
+  const html = await (await renderPath("/explore")).text();
   assert.doesNotMatch(html, /command-strip|class="fan-section|Current lane|Choose your doorway/);
   for (const route of ["/watch", "/senpai-notes", "/recommendations#season-picks", "/work-with-me"]) {
     assert.ok(html.includes(`href="${route}"`), `homepage still links to ${route}`);
   }
 });
 
-test("homepage hierarchy puts featured work ahead of the archive", async () => {
-  const response = await renderPath("/");
+test("Explore hierarchy puts featured work ahead of the archive", async () => {
+  const response = await renderPath("/explore");
   const html = await response.text();
-  const pageSource = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../app/EditorialExplore.tsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../app/donghua.css", import.meta.url), "utf8");
 
   assert.equal(response.status, 200);
@@ -312,7 +313,7 @@ test("homepage hierarchy puts featured work ahead of the archive", async () => {
 });
 
 test("the summer archive keeps older picks and fixes generic streaming links", async () => {
-  const homeResponse = await renderPath("/");
+  const homeResponse = await renderPath("/explore");
   const homeHtml = await homeResponse.text();
   const watchResponse = await renderPath("/watch");
   const watchHtml = await watchResponse.text();
@@ -403,7 +404,7 @@ test("season picks are explicit and the archived picks are never sold as current
 });
 
 test("Watch and series advertise real, published clips and the Tuesday live gives YouTube priority", async () => {
-  const home = await (await renderPath("/")).text();
+  const home = await (await renderPath("/explore")).text();
   const watch = await (await renderPath("/watch")).text();
   const series = await (await renderPath("/watch/who-is-paying-for-all-this")).text();
   assert.match(home, /Live Tuesdays at 9 PM ET[\s\S]*Watch live on YouTube[\s\S]*Also on Instagram/);
@@ -457,10 +458,29 @@ test("brand samples have bookable formats and contact opens a prefilled brief", 
   for (const value of ["Convention coverage", "Livestream integration", "A sponsored Short", "2.4K", "3,031", "9,453", 'datetime="2026-12-02"', 'datetime="2026-12-03"']) assert.ok(page.toLowerCase().includes(value.toLowerCase()), value);
 });
 
-test("homepage dates the latest published clip separately from starter picks", async () => {
-  const page = await (await renderPath("/")).text();
+test("Explore dates the latest published clip separately from starter picks", async () => {
+  const page = await (await renderPath("/explore")).text();
   const start = page.indexOf('aria-labelledby="home-latest-heading"');
   const end = page.indexOf('id="featured"');
   assert.ok(start >= 0 && start < end);
   assert.match(page.slice(start, end), /Latest from Silva[\s\S]*datetime="2026-12-04"[\s\S]*DghxDgZRvNL/i);
+});
+
+test("homepage puts the brand inquiry and contents before the full editorial feed", async () => {
+  const home = await renderPath("/");
+  const explore = await renderPath("/explore");
+  const html = await home.text();
+  const interior = await explore.text();
+  assert.equal(home.status, 200);
+  assert.equal(explore.status, 200);
+  assert.match(html, /id="home-title"/);
+  assert.match(html, /<a(?=[^>]*class="primary-button home-landing-action")(?=[^>]*href="[/]work-with-me")[^>]*>Work with me/);
+  const contents = html.match(/aria-labelledby="home-contents-title"[\s\S]*?<[/]nav>/)?.[0] ?? "";
+  for (const route of ["/explore", "/recommendations", "/senpai-notes", "/about"]) {
+    assert.ok(contents.includes('href="' + route + '"'), "Contents includes " + route);
+  }
+  assert.doesNotMatch(html, /home-latest-heading|data-editorial-frame|notes-scroller|Watch the Cowboy Bebop clip/);
+  assert.match(interior, /home-latest-heading/);
+  assert.match(interior, /Watch the Cowboy Bebop clip/);
+  assert.match(interior, /rel="canonical" href="https:[/][/]senpais1lva[.]com[/]explore"/);
 });
