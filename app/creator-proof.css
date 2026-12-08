@@ -1,9 +1,9 @@
-.creator-proof {
+:is(.creator-proof, .work-page) {
   --proof-surface: #141217;
   --proof-accent: #bc91e5;
 }
-.creator-proof.inner-page { background: var(--proof-surface); }
-.creator-proof a:focus-visible { outline-color: var(--proof-accent); }
+:is(.creator-proof, .work-page).inner-page { background: var(--proof-surface); }
+:is(.creator-proof, .work-page) a:focus-visible { outline-color: var(--proof-accent); }
 .creator-about-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

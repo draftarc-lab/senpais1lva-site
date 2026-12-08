@@ -109,7 +109,11 @@ test("renders verified work with me proof without visible raw email text", async
 
   assert.equal(response.status, 200);
   assert.match(html, /Who watches my work/);
-  assert.match(html, /View media kit/);
+  assert.match(html, /<main[^>]*class="inner-page work-page"/);
+  assert.equal((html.match(/>Download media kit \(PDF\)/g) ?? []).length, 2);
+  assert.equal((html.match(/<a(?=[^>]*href="\/media\/senpais1lva-media-kit\.pdf")(?=[^>]*\bdownload(?:[\s=>]))[^>]*>/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /beacons\.ai/);
+  assert.match(html, /39\.7K accounts/);
   assert.doesNotMatch(html, /16\.5K/);
   assert.match(html, /Email me about a project/);
   assert.doesNotMatch(html, />animejay89@gmail\.com</);
@@ -426,7 +430,7 @@ test("Work samples precede the pitch, and the anime money note links both direct
   const work = await (await renderPath("/work-with-me")).text();
   assert.ok(work.indexOf('id="work-samples"') >= 0);
   assert.ok(work.indexOf('id="work-samples"') < work.indexOf("Sponsored short-form videos"));
-  for (const id of ["DgKr6-1N1oH", "TLQWib6mclo", "nzQERyZv5zs"]) assert.ok(work.includes(id));
+  for (const id of ["DgNkUupAR-G", "DgKr6-1N1oH", "TLQWib6mclo"]) assert.ok(work.includes(id));
   const path = "/senpai-notes/who-is-paying-for-all-this";
   const index = await (await renderPath("/senpai-notes")).text();
   const noteResponse = await renderPath(path);
@@ -455,7 +459,7 @@ test("brand samples have bookable formats and contact opens a prefilled brief", 
   assert.ok(brief);
   const form = new URL(brief.replaceAll("&amp;", "&")).searchParams.get("body");
   for (const label of ["Brand / project:", "What you’d like me to make:", "Timing:", "Budget range (if known):"]) assert.ok(form.includes(label));
-  for (const value of ["Convention coverage", "Livestream integration", "A sponsored Short", "2.4K", "3,031", "9,453", 'datetime="2026-12-02"', 'datetime="2026-12-03"']) assert.ok(page.toLowerCase().includes(value.toLowerCase()), value);
+  for (const value of ["Convention coverage", "Livestream integration", "A sponsored Short", "332K", "184K", "128K", "2,428", "3,038", "About 2,400", 'datetime="2026-12-08"']) assert.ok(page.toLowerCase().includes(value.toLowerCase()), value);
 });
 
 test("Explore dates the latest published clip separately from starter picks", async () => {
