@@ -7,22 +7,22 @@
 }
 .home-landing-intro .eyebrow { margin-bottom: 12px; }
 .home-landing-intro h1 {
-  margin: 0; max-width: 12ch; color: #f8f4ee; font: 900 clamp(50px, 7.7vw, 106px)/.94 Arial, Helvetica, sans-serif;
-  letter-spacing: -.075em; text-shadow: none;
+  margin: 0; max-width: 12ch; color: #f8f4ee; font: 700 clamp(50px, 7.6vw, 102px)/.94 var(--reading);
+  letter-spacing: -.045em; text-shadow: none;
 }
 .home-landing-intro h1 em { display: block; color: #bb1684; font: inherit; }
-.home-landing-deck { max-width: 38ch; margin: 16px 0; color: #d2c6d0; font: 400 clamp(16px, 1.6vw, 19px)/1.5 Arial, Helvetica, sans-serif; }
+.home-landing-deck { max-width: 38ch; margin: 16px 0; color: #d2c6d0; font: 400 clamp(16px, 1.6vw, 19px)/1.5 var(--reading); }
 .home-landing-action { width: fit-content; min-height: 48px; gap: 12px; border-radius: 4px; }
 .home-landing-portrait { display: block; width: 100%; height: auto; border-radius: 5px; border: 1px solid #51415d; }
 .home-landing-contents { padding-block: 16px 34px; }
 .home-landing-contents h2 {
-  margin: 0 0 10px; font: 800 26px/1.12 Arial, Helvetica, sans-serif; letter-spacing: -.045em;
+  margin: 0 0 10px; font: 700 28px/1.12 var(--reading); letter-spacing: -.045em;
 }
 .home-landing-contents ul { margin: 0; padding: 0; border-top: 1px solid #504454; list-style: none; }
 .home-landing-contents li { border-bottom: 1px solid #504454; }
 .home-landing-contents li a {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 8px 24px; align-items: center;
-  min-height: 53px; padding: 9px 2px; font: 400 15px/1.35 Arial, Helvetica, sans-serif;
+  min-height: 53px; padding: 9px 2px; font: 400 16px/1.35 var(--reading);
 }
 .home-landing-contents li strong { font-size: 17px; }
 .home-landing-contents li span { color: #d2c6d0; }
@@ -33,8 +33,8 @@
   .home-landing .mobile-bottom-rail, .home-landing .nav-cta { display: none; }
   .home-landing-intro { grid-template-columns: 1fr; padding-block: 30px 12px; }
   .home-landing-portrait { display: none; }
-  .home-landing-intro h1 { font-size: clamp(40px, 13.3vw, 75px); }
+  .home-landing-intro h1 { font-size: clamp(38px, 12.4vw, 72px); }
   .home-landing-contents li a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-  .home-landing-contents li span { grid-column: 1; grid-row: 2; font-size: 14px; }
+  .home-landing-contents li span { grid-column: 1; grid-row: 2; font-size: 16px; }
   .home-landing-contents li svg { grid-column: 2; grid-row: 1 / span 2; }
 }

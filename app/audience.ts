@@ -1,4 +1,4 @@
-export const mediaKitUrl = "https://beacons.ai/senpais1lva/mediakit";
+export const mediaKitUrl = "/media/senpais1lva-media-kit.pdf";
 
 export const partnershipAudienceProof = [
   {

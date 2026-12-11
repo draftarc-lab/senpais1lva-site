@@ -3,6 +3,7 @@ import JsonLd from "./components/JsonLd";
 import "./globals.css";
 import "./donghua.css";
 import "./hero-entry.css";
+import "./editorial-type.css";
 import { personJsonLd, websiteJsonLd } from "./structured-data";
 import { defaultOgImage, defaultOgImageAlt, siteUrl } from "./seo";
 

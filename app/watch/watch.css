@@ -1,0 +1,33 @@
+.watch-page .inner-hero {
+  min-height: 0; background: #141217; padding-bottom: 0;
+}
+.watch-page .inner-hero::before { background: none; }
+.watch-page .inner-hero-content { padding-block: clamp(25px, 4vw, 52px); }
+.watch-page .inner-hero-content h1 { font-size: clamp(42px, 6.9vw, 92px); }
+.watch-page .inner-hero-content > p:not(.eyebrow) { margin-top: 13px; font-size: clamp(16px, 2vw, 19px); }
+.watch-page .watch-entry { gap: clamp(18px, 3vw, 38px); }
+.watch-page .watch-entry article { border-top: 2px solid #83556f; }
+.watch-page .watch-entry article:first-child { border-color: #bb1684; }
+.watch-page .watch-entry .eyebrow { margin-bottom: 12px; }
+.watch-page .watch-entry h2 { margin-top: 17px; }
+.watch-poster { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1b161d; }
+.watch-poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.watch-poster span {
+  position: absolute; display: grid; place-items: center; right: 10px; bottom: 10px;
+  width: 47px; height: 47px; color: #fff; background: #1a121a; border: 1px solid #e9bfd8;
+  border-radius: 50%; transition: transform 160ms ease, background-color 160ms ease;
+}
+.watch-poster:is(:hover,:focus-visible) span { background: #782053; transform: translateY(-3px); }
+.watch-poster svg { width: 21px; height: 21px; }
+.watch-recent-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.watch-recent-list li { display: flex; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.watch-recent-list .eyebrow { margin: 0 0 4px; }
+.watch-recent-list h3 { margin: 0; color: var(--paper); font: 700 clamp(19px, 2.3vw, 23px)/1.2 var(--reading, Arial, sans-serif); }
+.watch-recent-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; flex-shrink: 0; }
+.watch-recent-actions .editorial-link { min-height: 44px; }
+@media (max-width: 640px) {
+  .watch-recent-list li { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .watch-poster:is(:hover,:focus-visible) span { transform: none; }
+}

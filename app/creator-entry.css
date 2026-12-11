@@ -7,7 +7,7 @@
 .watch-entry article, .creator-audience-grid > div { border-top: 1px solid var(--line); padding-block: 16px 4px; }
 .watch-entry article { display: flex; flex-direction: column; align-items: flex-start; }
 .watch-entry h2 { font: 400 clamp(25px, 3.5vw, 40px)/1.12 var(--display); margin: 0; }
-.watch-entry article > p:not(.eyebrow) { margin: 10px 0 16px; color: #c8c0c2; font: 16px/1.55 Arial, sans-serif; }
+.watch-entry article > p:not(.eyebrow) { margin: 10px 0 16px; color: #c8c0c2; font: 16px/1.55 var(--reading); }
 .watch-entry article > :last-child { margin-top: auto; }
 .creator-entry-actions { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
 .creator-sample .creator-sample-bookable { color: var(--paper); }
@@ -15,7 +15,7 @@
 .creator-audience-grid dt { font-size: 17px; font-weight: 700; }
 .creator-audience-grid dd { margin: 3px 0 0; font-size: 16px; }
 .creator-audience-grid strong { font-size: 29px; }
-.creator-audience-grid small, .creator-audience-caption { color: #c8c0c2; font: 13px/1.5 Arial, sans-serif; }
+.creator-audience-grid small, .creator-audience-caption { color: #c8c0c2; font: 13px/1.5 var(--reading); }
 .creator-audience-grid small { display: block; }
 .creator-audience-caption { margin-top: 14px; }
 @media (max-width: 640px) {

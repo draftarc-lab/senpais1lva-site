@@ -1,0 +1,23 @@
+/* Barlow is local and OFL-licensed. Keep the existing Bodoni wordmark and editorial serif. */
+@font-face { font-family: Barlow; src: url("/fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Barlow; src: url("/fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Barlow; src: url("/fonts/barlow-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root { --reading: Barlow, Arial, sans-serif; }
+body { font-family: var(--reading); }
+.nav .nav-links a, .nav .nav-cta, .nav .menu-button, .mobile-bottom-rail a {
+  font-family: var(--reading); font-weight: 600; text-transform: none; letter-spacing: .015em;
+}
+.nav .nav-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+.nav .nav-cta { min-height: 44px; font-size: 14px; }
+.nav .nav-cta:is(:hover,.active) { color: white; background: #702050; border-color: #c978a6; }
+.nav .menu-button { font-size: 14px; }
+.mobile-bottom-rail a { font-size: 12px; }
+.eyebrow { font-family: var(--reading); font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+:is(.site-shell,.inner-page) :is(.primary-button,.editorial-link) {
+  font-family: var(--reading); font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: .015em;
+}
+:is(.site-shell,.inner-page) .editorial-link { min-height: 44px; }
+:is(.watch-page,.work-page) .inner-hero h1 { font-family: var(--reading); font-weight: 700; letter-spacing: -.045em; line-height: .96; }
+:is(.watch-page,.work-page) .inner-hero h1 em { font-weight: inherit; }
+:is(.watch-page,.work-page) .inner-hero p:not(.eyebrow) { font-family: var(--reading); }

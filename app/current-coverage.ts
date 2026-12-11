@@ -44,6 +44,7 @@ export const latestFromSilva = {
 } as const;
 
 export const watchStarter = {
+  youtube: "QHo8wWQtYsE",
   title: "How NANA changed the way I watch anime",
   href: "https://www.youtube.com/shorts/QHo8wWQtYsE",
 } as const;
