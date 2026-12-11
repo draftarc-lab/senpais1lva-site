@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FiBriefcase, FiDownload, FiMail } from "react-icons/fi";
 import CreatorSamples from "../components/CreatorSamples";
+import { mediaKitUrl } from "../audience";
 import { animeMoneyReplay } from "../current-coverage";
 import "../creator-proof.css";
 import "../creator-entry.css";
+import "./portfolio.css";
 import PageHero from "../components/PageHero";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
@@ -11,14 +13,13 @@ import { pageMetadata } from "../seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Work With Me",
-  description: "Partner with SenpaiS1lva on anime, donghua, entertainment, gaming, technology, lifestyle, and culture-forward creator campaigns.",
+  description: "Work with SenpaiS1lva on anime, manga, donghua, streaming, and convention coverage. See real work samples and download the media kit.",
   path: "/work-with-me",
 });
 const partnershipEmail = "animejay89@gmail.com";
 const brief = ["Hi Silva,", "", "Brand / project:", "What you’d like me to make:", "Platform(s):", "Timing:", "Budget range (if known):", "", "Thanks!"].join("\r\n");
 const partnershipHref = `mailto:${partnershipEmail}?subject=${encodeURIComponent("Partnership inquiry for SenpaiS1lva")}&body=${encodeURIComponent(brief)}`;
 
-const mediaKitUrl = "/media/senpais1lva-media-kit.pdf";
 const audienceSnapshot = [
   { platform: "Instagram", views: "332K", count: "3,038", unit: "followers" },
   { platform: "YouTube", views: "184K", count: "2,428", unit: "subscribers" },
@@ -37,9 +38,11 @@ const workSamples = [
   {
     format: "Short-form recommendation",
     title: "Cheat-Granting Mage vs. Overgeared",
-    detail: "One wins on comedy, the other on the dub. This Reel reached 39.7K accounts and earned 1,456 saves and 220 shares.",
+    detail: "One wins on comedy, the other on the dub. I gave viewers a reason to pick each one.",
     href: "https://www.instagram.com/reel/DgNkUupAR-G/",
     action: "Watch the Reel",
+    poster: { src: "/media/portfolio/overgeared-comparison.webp", width: 500, height: 888, platform: "Instagram" },
+    results: [{ value: "39.7K", label: "accounts reached" }, { value: "1,456", label: "saves" }, { value: "220", label: "shares" }],
     bookableAs: "A sponsored Short",
   },
   {
@@ -48,6 +51,7 @@ const workSamples = [
     detail: "I interviewed Tony from Bar Sharks on the convention floor. I turned one question into a guessing game, and his tattoo somehow made it harder.",
     href: "https://www.instagram.com/reel/DgKr6-1N1oH/",
     action: "Watch the convention interview",
+    poster: { src: "/media/portfolio/tony-convention.webp", width: 500, height: 889, platform: "Instagram" },
     bookableAs: "Convention coverage",
   },
   {
@@ -56,6 +60,7 @@ const workSamples = [
     detail: "I hosted a full anime discussion built around one question: who actually pays for the adventure? Cowboy Bebop and Campfire Cooking made very different cases.",
     href: animeMoneyReplay,
     action: "Watch the full replay",
+    poster: { src: "/media/watch/anime-money-replay.webp", width: 800, height: 450, platform: "YouTube" },
     bookableAs: "Livestream integration",
   },
 ] as const;

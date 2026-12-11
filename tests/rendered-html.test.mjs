@@ -113,7 +113,7 @@ test("renders verified work with me proof without visible raw email text", async
   assert.equal((html.match(/>Download media kit \(PDF\)/g) ?? []).length, 2);
   assert.equal((html.match(/<a(?=[^>]*href="\/media\/senpais1lva-media-kit\.pdf")(?=[^>]*\bdownload(?:[\s=>]))[^>]*>/g) ?? []).length, 2);
   assert.doesNotMatch(html, /beacons\.ai/);
-  assert.match(html, /39\.7K accounts/);
+  assert.match(html.replace(/<!--[^>]*-->|<[^>]*>/g, ""), /39\.7K accounts reached/);
   assert.doesNotMatch(html, /16\.5K/);
   assert.match(html, /Email me about a project/);
   assert.doesNotMatch(html, />animejay89@gmail\.com</);
@@ -487,4 +487,28 @@ test("homepage puts the brand inquiry and contents before the full editorial fee
   assert.match(interior, /home-latest-heading/);
   assert.match(interior, /Watch the Cowboy Bebop clip/);
   assert.match(interior, /rel="canonical" href="https:[/][/]senpais1lva[.]com[/]explore"/);
+});
+
+test("Watch and Work With Me connect published covers to the matching videos", async () => {
+  const watch = await (await renderPath("/watch")).text();
+  const work = await (await renderPath("/work-with-me")).text();
+  for (const [html, id, file] of [
+    [watch, "QHo8wWQtYsE", "/media/watch/nana-short.webp"],
+    [watch, "TLQWib6mclo", "/media/watch/anime-money-replay.webp"],
+    [work, "DgNkUupAR-G", "/media/portfolio/overgeared-comparison.webp"],
+    [work, "DgKr6-1N1oH", "/media/portfolio/tony-convention.webp"],
+    [work, "TLQWib6mclo", "/media/watch/anime-money-replay.webp"],
+  ]) {
+    const anchors = html.match(/<a\s[^>]*>[\s\S]*?<\/a>/g) ?? [];
+    assert.ok(anchors.some((anchor) => anchor.includes(id) && anchor.includes(file)), `${file} should link to ${id}`);
+    const bytes = await readFile(new URL(`../public${file}`, import.meta.url));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  }
+  assert.doesNotMatch(watch + work, /<iframe\b/i);
+  const comparison = work.indexOf("overgeared-comparison.webp");
+  const convention = work.indexOf("tony-convention.webp");
+  assert.ok(comparison >= 0 && comparison < convention);
+  assert.match(work.slice(comparison, convention), /1,456/);
+  const explore = await (await renderPath("/explore")).text();
+  assert.match(explore, /href="\/media\/senpais1lva-media-kit\.pdf"/);
 });
